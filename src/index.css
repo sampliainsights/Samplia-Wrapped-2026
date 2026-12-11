@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Poppins", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0b0f;
+    overscroll-behavior: none;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Tactile print-poster film grain via inline SVG data URI */
+.poster-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+/* Subtle architectural grid overlay for Cyber/Digital & Bento motifs */
+.cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(204, 255, 0, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(204, 255, 0, 0.1) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.retail-dots {
+  background-image: radial-gradient(rgba(13, 13, 17, 0.16) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+/* Brutalist hard offset shadows */
+.brutal-shadow {
+  box-shadow: 4px 4px 0px #0b0b0f;
+}
+
+.brutal-shadow-lime {
+  box-shadow: 4px 4px 0px #ccff00;
+}
+
+.brutal-shadow-pink {
+  box-shadow: 4px 4px 0px #ff2e7e;
+}
+
+/* Fluid lava blob motion */
+@keyframes lavaFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(24px, -28px, 0) scale(1.08) rotate(12deg);
+  }
+}
+
+@keyframes lavaFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-26px, 22px, 0) scale(0.94) rotate(-14deg);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes kineticUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes waveBounce {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-lava-a {
+  animation: lavaFloatA 9s ease-in-out infinite;
+}
+
+.animate-lava-b {
+  animation: lavaFloatB 11s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+.animate-kinetic-1 {
+  animation: kineticUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-kinetic-2 {
+  animation: kineticUp 480ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.animate-kinetic-3 {
+  animation: kineticUp 520ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+.animate-kinetic-4 {
+  animation: kineticUp 560ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+.animate-wave {
+  transform-origin: bottom center;
+  animation: waveBounce 1.8s ease-in-out infinite;
+}
+
+.progress-fill-active {
+  transform-origin: left center;
+  animation: progressFill var(--slide-duration, 7000ms) linear forwards;
+}
+
+.progress-fill-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-lava-a,
+  .animate-lava-b,
+  .animate-spin-slow,
+  .animate-kinetic-1,
+  .animate-kinetic-2,
+  .animate-kinetic-3,
+  .animate-kinetic-4,
+  .animate-wave {
+    animation: none !important;
+  }
+}

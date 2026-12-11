@@ -1,0 +1,8 @@
+{
+  "name": "Samplia Wrapped 2026",
+  "description": "Retrospectiva interactiva de Samplia 2026 en formato story editorial con métricas de comunidad, canales y campañas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
