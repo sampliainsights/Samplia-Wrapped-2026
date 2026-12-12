@@ -21,24 +21,25 @@ export function StoryChrome({
   onToggleIndex,
 }: StoryChromeProps) {
   const isLight = slideMeta.isLightBg;
+  const isRed = slideMeta.surface === 'red';
 
-  const trackBg = isLight ? 'bg-[#0D0D11]/20' : 'bg-white/25';
-  const trackDone = isLight ? 'bg-[#0D0D11]' : 'bg-[#CCFF00]';
-  const trackActive = isLight ? 'bg-[#0D0D11]' : 'bg-[#CCFF00]';
-  const textTone = isLight ? 'text-[#0D0D11]' : 'text-white';
+  const trackBg = isLight ? 'bg-[#0a0a0a]/15' : 'bg-white/25';
+  const trackDone = isLight ? 'bg-[#c73346]' : 'bg-white';
+  const trackActive = isLight ? 'bg-[#c73346]' : 'bg-white';
+  const subTone = isLight ? 'text-[#5a5a5a]' : 'text-white/75';
   const buttonSurface = isLight
-    ? 'bg-[#0D0D11]/10 hover:bg-[#0D0D11]/20 text-[#0D0D11] border-[#0D0D11]/25'
+    ? 'bg-white/75 hover:bg-white text-[#0a0a0a] border-[#e6e6e6] shadow-sm'
     : 'bg-white/12 hover:bg-white/22 text-white border-white/25';
 
   return (
     <>
       <header
-        className="absolute top-0 inset-x-0 z-30 flex flex-col gap-2 px-4 pt-3.5 pb-2 select-none"
+        className="absolute top-0 inset-x-0 z-30 flex flex-col gap-2.5 px-4 pt-3.5 pb-2 select-none"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Segmented 14-slide story progress bar */}
+        {/* Segmented story progress bar */}
         <div
-          className="grid grid-cols-14 gap-1"
+          className="grid grid-cols-13 gap-1"
           role="tablist"
           aria-label="Progreso de Samplia Wrapped 2026"
         >
@@ -57,7 +58,7 @@ export function StoryChrome({
                 className="group relative py-2 -my-2 flex items-center cursor-pointer focus-visible:outline-none"
               >
                 <span
-                  className={`block h-[3.5px] w-full overflow-hidden rounded-full transition-transform duration-150 group-hover:scale-y-150 ${trackBg}`}
+                  className={`block h-[3px] w-full overflow-hidden rounded-full transition-transform duration-150 group-hover:scale-y-150 ${trackBg}`}
                 >
                   {isDone && <span className={`block h-full w-full ${trackDone}`} />}
                   {isCurrent && (
@@ -79,26 +80,21 @@ export function StoryChrome({
           })}
         </div>
 
-        {/* HUD Bar */}
+        {/* Corporate Logo HUD Bar */}
         <div className="flex items-center justify-between gap-2">
-          <div className={`flex items-center gap-2 min-w-0 ${textTone}`}>
-            <span className="font-display text-sm font-extrabold tracking-tight whitespace-nowrap">
-              SAMPLIA
-            </span>
-            <span
-              className={`font-mono text-[11px] font-bold px-1.5 py-0.5 border whitespace-nowrap ${
-                isLight
-                  ? 'border-[#0D0D11] bg-[#0D0D11] text-[#CCFF00]'
-                  : 'border-[#CCFF00] bg-[#CCFF00] text-[#0D0D11]'
+          <div className="flex items-center min-w-0">
+            <img
+              src="/assets/aistudio/samplia_redondo_3b4927bb.png"
+              alt="Samplia"
+              className={`w-8 h-8 rounded-full object-contain shrink-0 ${
+                isRed ? 'bg-white p-[1.5px] shadow-sm' : ''
               }`}
-            >
-              2026
-            </span>
+            />
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
             <span
-              className={`font-mono text-xs font-bold tabular-nums px-2 ${textTone}`}
+              className={`font-ui text-xs font-semibold tabular-nums px-2 ${subTone}`}
               aria-live="polite"
             >
               {String(currentIndex + 1).padStart(2, '0')} / {SLIDES.length}
@@ -108,7 +104,7 @@ export function StoryChrome({
               type="button"
               onClick={onTogglePause}
               aria-label={isPaused ? 'Reanudar reproducción' : 'Pausar reproducción'}
-              className={`min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border transition-colors cursor-pointer ${buttonSurface}`}
+              className={`min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full border transition-colors cursor-pointer ${buttonSurface}`}
             >
               {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
             </button>
@@ -118,7 +114,7 @@ export function StoryChrome({
               onClick={onToggleIndex}
               aria-label={isIndexOpen ? 'Cerrar índice' : 'Abrir índice de diapositivas'}
               aria-expanded={isIndexOpen}
-              className={`min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border transition-colors cursor-pointer ${buttonSurface}`}
+              className={`min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full border transition-colors cursor-pointer ${buttonSurface}`}
             >
               {isIndexOpen ? <X className="w-4 h-4" /> : <Grid2X2 className="w-4 h-4" />}
             </button>
@@ -129,20 +125,24 @@ export function StoryChrome({
       {/* Slide quick-jump overlay */}
       {isIndexOpen && (
         <div
-          className="absolute inset-0 z-40 bg-[#0D0D11]/95 backdrop-blur-md text-white p-5 flex flex-col justify-between overflow-y-auto"
+          className="absolute inset-0 z-40 bg-[#0a0a0a]/95 backdrop-blur-md text-white p-5 flex flex-col justify-between overflow-y-auto"
           onClick={(e) => e.stopPropagation()}
         >
           <div>
             <div className="flex items-center justify-between border-b border-white/15 pb-3 mb-4">
               <div>
-                <p className="font-mono text-[11px] text-[#CCFF00]">CAPÍTULOS 2026</p>
-                <h2 className="font-display text-xl font-extrabold">Índice Wrapped</h2>
+                <p className="font-display text-[11px] font-bold tracking-[0.2em] uppercase text-[#f1d8de]">
+                  Capítulos 2026
+                </p>
+                <h2 className="font-display text-xl font-extrabold mt-0.5">
+                  Índice <em className="font-light italic">Wrapped</em>
+                </h2>
               </div>
               <button
                 type="button"
                 onClick={onToggleIndex}
                 aria-label="Cerrar índice"
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-white/25 hover:bg-white/15 cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border border-white/25 hover:bg-white/15 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -159,20 +159,20 @@ export function StoryChrome({
                       onSelectSlide(idx);
                       onToggleIndex();
                     }}
-                    className={`text-left p-3 rounded-xl border transition-all cursor-pointer min-h-[58px] ${
+                    className={`text-left p-3.5 rounded-2xl border transition-all cursor-pointer min-h-[60px] ${
                       active
-                        ? 'bg-[#CCFF00] text-[#0D0D11] border-[#CCFF00] brutal-shadow-pink'
-                        : 'bg-white/6 text-white border-white/15 hover:bg-white/12'
+                        ? 'bg-[#c73346] text-white border-[#c73346] shadow-brand'
+                        : 'bg-white/6 text-white border-white/12 hover:bg-white/12'
                     }`}
                   >
                     <span
-                      className={`block font-mono text-[10px] font-bold tabular-nums ${
-                        active ? 'text-[#0D0D11]/75' : 'text-[#CCFF00]'
+                      className={`block font-ui text-[10px] font-semibold uppercase tracking-wider tabular-nums ${
+                        active ? 'text-[#f1d8de]' : 'text-[#dc97ad]'
                       }`}
                     >
-                      {String(idx + 1).padStart(2, '0')} · {slide.slug.toUpperCase()}
+                      {String(idx + 1).padStart(2, '0')} · {slide.slug}
                     </span>
-                    <span className="block font-semibold text-xs leading-snug mt-0.5 line-clamp-1">
+                    <span className="block font-display font-bold text-xs leading-snug mt-0.5 line-clamp-1">
                       {slide.title}
                     </span>
                   </button>
@@ -181,7 +181,7 @@ export function StoryChrome({
             </div>
           </div>
 
-          <p className="font-mono text-[11px] text-white/60 text-center pt-4">
+          <p className="font-ui text-[11px] text-white/60 text-center pt-4">
             Usa las flechas ← → o pulsa los laterales para navegar
           </p>
         </div>

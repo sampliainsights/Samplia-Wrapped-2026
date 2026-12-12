@@ -2,17 +2,16 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { StoryChrome } from './components/StoryChrome';
 import {
-  SlideActivePulse,
   SlideCommunity,
   SlideIntro,
   SlideScans,
   SlideStadium,
+  SlideUserAverage,
 } from './components/slides/InitialSlides';
 import {
   SlideCategories,
   SlideLoyalty,
   SlideSpeedStreaks,
-  SlideWeeklyFrequency,
 } from './components/slides/MidDeckSlides';
 import {
   SlideChannelDigital,
@@ -109,34 +108,32 @@ export default function App() {
   };
 
   const renderSlide = () => {
-    switch (currentIndex) {
-      case 0:
+    switch (currentSlide.slug) {
+      case 'intro':
         return <SlideIntro onNext={goNext} />;
-      case 1:
+      case 'comunidad':
         return <SlideCommunity />;
-      case 2:
+      case 'estadio':
         return <SlideStadium />;
-      case 3:
-        return <SlideActivePulse />;
-      case 4:
+      case 'escaneos':
         return <SlideScans />;
-      case 5:
-        return <SlideWeeklyFrequency />;
-      case 6:
+      case 'media-usuario':
+        return <SlideUserAverage />;
+      case 'velocidad-rachas':
         return <SlideSpeedStreaks />;
-      case 7:
+      case 'fidelidad':
         return <SlideLoyalty />;
-      case 8:
+      case 'categorias':
         return <SlideCategories />;
-      case 9:
+      case 'canal-digital':
         return <SlideChannelDigital />;
-      case 10:
+      case 'canal-maquinas':
         return <SlideChannelMachines />;
-      case 11:
+      case 'canal-tiendas':
         return <SlideChannelStores />;
-      case 12:
+      case 'encuestas':
         return <SlideSurveys />;
-      case 13:
+      case 'outro':
         return <SlideOutro onRestart={handleRestart} />;
       default:
         return <SlideIntro onNext={goNext} />;
@@ -144,11 +141,19 @@ export default function App() {
   };
 
   return (
-    <main className="relative min-h-[100dvh] w-full bg-[#0B0B0F] flex flex-col items-center justify-center md:p-6 overflow-hidden">
-      {/* Ambient desktop backdrop matched to current slide */}
+    <main className="relative min-h-[100dvh] w-full bg-[#0a0a0a] flex flex-col items-center justify-center md:p-6 overflow-hidden">
+      {/* Ambient desktop backdrop + subtle lava lamp glow */}
       <div
         aria-hidden="true"
         className={`pointer-events-none fixed inset-0 transition-opacity duration-500 ${currentSlide.ambientClass}`}
+      />
+      <div
+        aria-hidden="true"
+        className="hidden md:block pointer-events-none fixed -top-24 left-1/4 w-96 h-96 bg-[#c73346]/25 blur-3xl animate-lava-1"
+      />
+      <div
+        aria-hidden="true"
+        className="hidden md:block pointer-events-none fixed -bottom-24 right-1/4 w-[28rem] h-[28rem] bg-[#cb4a5f]/20 blur-3xl animate-lava-2"
       />
 
       {/* Centered Story Deck + Desktop Side Navigation */}
@@ -159,7 +164,7 @@ export default function App() {
           onClick={goPrev}
           disabled={isFirst}
           aria-label="Diapositiva anterior"
-          className="hidden md:flex min-h-[48px] min-w-[48px] items-center justify-center rounded-full bg-white/10 text-white border border-white/20 hover:bg-[#CCFF00] hover:text-[#0D0D11] hover:border-[#0D0D11] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
+          className="hidden md:flex min-h-[48px] min-w-[48px] items-center justify-center rounded-full bg-white/10 text-white border border-white/20 hover:bg-[#c73346] hover:text-white hover:border-[#c73346] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
@@ -170,7 +175,7 @@ export default function App() {
           onClick={handleStageClick}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative w-full h-[100dvh] md:w-[min(430px,92vw)] md:h-[min(810px,88dvh)] md:rounded-[28px] md:border-2 md:border-[#0D0D11] md:shadow-[12px_12px_0px_#000000] overflow-hidden flex flex-col cursor-pointer select-none"
+          className="relative w-full h-[100dvh] md:w-[min(430px,92vw)] md:h-[min(810px,88dvh)] md:rounded-[28px] md:border md:border-white/15 md:shadow-[0_24px_60px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col cursor-pointer select-none"
         >
           {/* Persistent Story Chrome */}
           <StoryChrome
@@ -189,12 +194,6 @@ export default function App() {
           <div key={currentSlide.id} className="relative h-full w-full">
             {renderSlide()}
           </div>
-
-          {/* Tactile Film Grain Overlay */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 poster-grain opacity-[0.14] mix-blend-overlay"
-          />
         </section>
 
         {/* Desktop Next Button */}
@@ -203,14 +202,14 @@ export default function App() {
           onClick={goNext}
           disabled={isLast}
           aria-label="Siguiente diapositiva"
-          className="hidden md:flex min-h-[48px] min-w-[48px] items-center justify-center rounded-full bg-white/10 text-white border border-white/20 hover:bg-[#CCFF00] hover:text-[#0D0D11] hover:border-[#0D0D11] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
+          className="hidden md:flex min-h-[48px] min-w-[48px] items-center justify-center rounded-full bg-white/10 text-white border border-white/20 hover:bg-[#c73346] hover:text-white hover:border-[#c73346] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
         >
           <ChevronRight className="w-6 h-6" />
         </button>
       </div>
 
       {/* Subtle Desktop Keyboard Hint */}
-      <footer className="hidden md:flex items-center gap-4 mt-4 text-[11px] font-mono text-white/55 relative z-10">
+      <footer className="hidden md:flex items-center gap-4 mt-4 text-[11px] font-ui text-white/55 relative z-10">
         <span>← Anterior</span>
         <span aria-hidden="true">·</span>
         <span>Espacio Pausar</span>

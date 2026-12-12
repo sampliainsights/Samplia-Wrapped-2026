@@ -1,0 +1,1138 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Samplia · Presentación Corporativa" subtitle="30-slide company deck, Spanish, brand-faithful" viewport="1920x1080" -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samplia · Presentación Corporativa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Avoid flash before deck-stage defines */
+  deck-stage:not(:defined) { visibility: hidden; }
+
+  :root {
+    --red:     #c73346;
+    --red-d:   #7a1f2a;
+    --rose:    #cb4a5f;
+    --pink:    #f1d8de;
+    --pink-l:  #faecef;
+    --cream:   #f7f4ef;
+    --black:   #000;
+    --white:   #fff;
+    --grey-50: #fafafa;
+    --grey-100:#f2f2f2;
+    --grey-200:#e6e6e6;
+    --grey-300:#cccccc;
+    --grey-500:#666666;
+    --fg:      #0a0a0a;
+    --fg2:     #5a5a5a;
+    --fg3:     #9a9a9a;
+
+    --font:    'Raleway', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  html, body { margin: 0; padding: 0; background: #111; font-family: var(--font); }
+  body { color: var(--fg); }
+
+  /* ─────────────────────────────────────────────────────────
+     Slide base
+     ───────────────────────────────────────────────────────── */
+  deck-stage > section {
+    width: 1920px; height: 1080px;
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+    font-family: var(--font);
+    color: var(--fg);
+    box-sizing: border-box;
+  }
+
+  /* Tiny brand bug — appears top-left on every slide except full-bleed covers */
+  .bug {
+    position: absolute; top: 56px; left: 64px;
+    display: inline-flex; align-items: baseline; gap: 4px;
+    font-weight: 800; font-size: 26px; letter-spacing: -0.03em;
+    color: var(--black);
+    z-index: 5;
+  }
+  .bug.on-red, .bug.on-pink { color: var(--white); }
+  .bug.on-pink { color: var(--black); }
+  .bug::after {
+    content: ''; width: 6px; height: 6px; border-radius: 999px;
+    background: var(--red); display: inline-block; transform: translateY(-1px);
+  }
+  .bug.on-red::after { background: var(--white); }
+
+  /* Page number — bottom-right */
+  .pageno {
+    position: absolute; bottom: 56px; right: 64px;
+    font-weight: 700; font-size: 18px; letter-spacing: 0.14em;
+    color: var(--fg3); text-transform: uppercase;
+  }
+  .on-red .pageno, section.red .pageno { color: rgba(255,255,255,0.65); }
+  .on-pink .pageno, section.pink .pageno { color: rgba(0,0,0,0.45); }
+
+  /* Background modifiers — overridable by Tweaks */
+  section.red  { background: var(--red);  color: var(--white); }
+  section.pink { background: var(--pink); color: var(--black); }
+  section.cream{ background: var(--cream);color: var(--black); }
+  section.dark { background: #0a0a0a; color: var(--white); }
+
+  /* ─────────────────────────────────────────────────────────
+     Reusable type roles (1920px design — sizes are generous)
+     ───────────────────────────────────────────────────────── */
+  .eyebrow {
+    font-weight: 700; font-size: 22px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--red);
+  }
+  section.red .eyebrow, section.dark .eyebrow { color: var(--pink); }
+  .claim-xl {
+    font-weight: 800; font-size: 220px; line-height: 0.92;
+    letter-spacing: -0.035em;
+  }
+  .claim-xl em { font-style: italic; font-weight: 300; }
+  .h1 {
+    font-weight: 800; font-size: 130px; line-height: 1; letter-spacing: -0.025em;
+  }
+  .h1 em { font-style: italic; font-weight: 300; }
+  .h2 {
+    font-weight: 800; font-size: 88px; line-height: 1.02; letter-spacing: -0.02em;
+  }
+  .h3 {
+    font-weight: 700; font-size: 48px; line-height: 1.1; letter-spacing: -0.012em;
+  }
+  .lead {
+    font-weight: 400; font-size: 38px; line-height: 1.42; color: var(--fg2);
+    max-width: 28ch;
+  }
+  section.red .lead, section.dark .lead { color: rgba(255,255,255,0.82); }
+  section.pink .lead { color: rgba(0,0,0,0.7); }
+  .body {
+    font-weight: 400; font-size: 26px; line-height: 1.55; color: var(--fg2);
+  }
+  .small {
+    font-weight: 500; font-size: 20px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--fg3);
+  }
+
+  /* Section number — Vicio-scale */
+  .megnum {
+    font-weight: 900; font-size: 540px; line-height: 0.78; letter-spacing: -0.06em;
+  }
+
+  /* Layout helpers */
+  .pad { padding: 130px 140px; }
+  .padx { padding: 0 140px; }
+  .stack { display: flex; flex-direction: column; }
+  .stack > * + * { margin-top: 28px; }
+  .grow { flex: 1; }
+  .row { display: flex; }
+  .center { display: flex; align-items: center; justify-content: center; }
+  .flex { display: flex; }
+
+  /* ─────────────────────────────────────────────────────────
+     Cover / closing — full-bleed brand red
+     ───────────────────────────────────────────────────────── */
+  .cover {
+    background: var(--red); color: var(--white);
+    padding: 120px 140px; display: flex; flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover .topbar { display: flex; justify-content: space-between; align-items: center; }
+  .cover .wordmark {
+    font-weight: 800; font-size: 44px; letter-spacing: -0.03em;
+    display: inline-flex; align-items: baseline; gap: 6px;
+  }
+  .cover .wordmark::after {
+    content: ''; width: 10px; height: 10px; border-radius: 999px;
+    background: var(--white); display: inline-block; transform: translateY(-2px);
+  }
+  .cover .meta {
+    font-weight: 600; font-size: 22px; letter-spacing: 0.18em;
+    text-transform: uppercase; opacity: 0.8;
+  }
+  .cover .footer {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-weight: 500; font-size: 22px; letter-spacing: 0.06em; opacity: 0.85;
+  }
+
+  /* Trama dot-grid overlay (network motif) */
+  .trama {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.32) 2px, transparent 2.4px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse at 85% 95%, black 0%, black 30%, transparent 70%);
+  }
+  .trama.dark {
+    background-image: radial-gradient(circle, rgba(0,0,0,0.18) 2px, transparent 2.4px);
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     Section divider — huge number on red
+     ───────────────────────────────────────────────────────── */
+  .divider {
+    background: var(--red); color: var(--white);
+    padding: 120px 140px;
+    display: grid; grid-template-rows: auto 1fr auto;
+  }
+  .divider .top { display: flex; justify-content: space-between; align-items: center; }
+  .divider .num-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; }
+  .divider .label {
+    font-weight: 800; font-size: 96px; line-height: 1; letter-spacing: -0.02em;
+    max-width: 24ch;
+  }
+  .divider .label em { font-style: italic; font-weight: 300; }
+  .divider .agenda {
+    display: flex; gap: 36px; flex-wrap: wrap;
+    font-weight: 600; font-size: 20px; letter-spacing: 0.16em; text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .divider .agenda b { font-weight: 800; opacity: 1; }
+
+  /* Esquineros — corner brackets framing the divider */
+  .corner {
+    position: absolute; width: 110px; height: 110px;
+    border: 4px solid var(--white); opacity: 0.5;
+  }
+  .corner.tl { top: 56px; left: 64px; border-right: 0; border-bottom: 0; }
+  .corner.br { bottom: 56px; right: 64px; border-left: 0; border-top: 0; }
+
+  /* ─────────────────────────────────────────────────────────
+     Cards / grids
+     ───────────────────────────────────────────────────────── */
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .cards-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .card {
+    background: var(--white); border: 1.5px solid var(--grey-200);
+    border-radius: 28px; padding: 44px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .card .num {
+    font-weight: 800; font-size: 22px; color: var(--red); letter-spacing: 0.06em;
+  }
+  .card h3 { font-weight: 800; font-size: 44px; letter-spacing: -0.01em; line-height: 1.1; margin: 0; }
+  .card p { margin: 0; font-weight: 400; font-size: 24px; line-height: 1.5; color: var(--fg2); }
+
+  /* Numbered step (3-up) */
+  .step .num-big {
+    font-weight: 900; font-size: 180px; line-height: 0.85; letter-spacing: -0.04em;
+    color: var(--red);
+  }
+
+  /* Stat — big numerals */
+  .stat-big { font-weight: 900; font-size: 280px; line-height: 0.85; letter-spacing: -0.05em; }
+  .stat-mid { font-weight: 900; font-size: 160px; line-height: 0.9; letter-spacing: -0.04em; }
+  .stat-label { font-weight: 600; font-size: 24px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg3); margin-top: 14px; }
+  section.red .stat-label { color: rgba(255,255,255,0.75); }
+
+  /* Channel hero slide */
+  .channel { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+  .channel .left { padding: 130px 100px 130px 140px; display: flex; flex-direction: column; justify-content: space-between; }
+  .channel .right { position: relative; overflow: hidden; background: var(--grey-100); }
+  .channel image-slot { width: 100%; height: 100%; display: block; }
+
+  /* Phone frame for App slides — minimalist outline */
+  .phone {
+    position: relative;
+    width: 460px; height: 940px;
+    border-radius: 56px;
+    background: #0a0a0a;
+    padding: 14px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.18), 0 0 0 2px rgba(0,0,0,0.08);
+  }
+  .phone .screen {
+    width: 100%; height: 100%; border-radius: 44px;
+    background: var(--white); overflow: hidden; position: relative;
+  }
+  .phone .notch {
+    position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+    width: 116px; height: 32px; border-radius: 24px; background: #0a0a0a; z-index: 2;
+  }
+  .phone image-slot { width: 100%; height: 100%; display: block; }
+
+  /* Logos wall */
+  .logos {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    border: 1px solid var(--grey-200);
+    border-radius: 24px; overflow: hidden;
+    background: var(--grey-200);
+  }
+  .logos .cell {
+    background: var(--white); aspect-ratio: 16/9;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 26px; color: var(--fg3); letter-spacing: 0.04em;
+  }
+  .logos .cell .ph { color: var(--grey-300); font-weight: 500; font-style: italic; font-size: 20px; }
+
+  /* Dashboard mockup */
+  .dash {
+    background: var(--white); border-radius: 24px; border: 1.5px solid var(--grey-200);
+    padding: 32px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px;
+    height: 100%; box-sizing: border-box;
+  }
+  .dash .panel { background: var(--grey-50); border-radius: 18px; padding: 24px; }
+  .dash h4 { margin: 0 0 14px; font-weight: 700; font-size: 22px; }
+  .bar { display: flex; align-items: flex-end; gap: 12px; height: 200px; }
+  .bar div { flex: 1; background: var(--red); border-radius: 6px 6px 0 0; }
+  .bar div:nth-child(odd) { background: var(--rose); }
+
+  /* Process timeline */
+  .timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
+  .timeline .step { padding: 32px 28px; border-right: 1.5px solid var(--grey-200); }
+  .timeline .step:last-child { border-right: none; }
+  .timeline .dot {
+    width: 22px; height: 22px; border-radius: 999px; background: var(--red);
+    margin-bottom: 24px;
+  }
+
+  /* List bullets */
+  .checklist { display: flex; flex-direction: column; gap: 20px; }
+  .checklist li {
+    display: flex; gap: 18px; align-items: flex-start;
+    font-size: 30px; line-height: 1.4; list-style: none;
+  }
+  .checklist li::before {
+    content: ''; width: 14px; height: 14px; border-radius: 999px;
+    background: var(--red); flex-shrink: 0; margin-top: 16px;
+  }
+
+  /* Quote slide */
+  .quote-block {
+    font-weight: 300; font-style: italic; font-size: 130px; line-height: 1.05;
+    letter-spacing: -0.02em; max-width: 24ch;
+  }
+  .quote-block em { font-style: normal; font-weight: 800; }
+
+  /* Image slot defaults */
+  image-slot { background: var(--grey-100); }
+
+  /* ─────────────────────────────────────────────────────────
+     Tweaks panel
+     ───────────────────────────────────────────────────────── */
+  #tweaks {
+    position: fixed; right: 20px; bottom: 20px;
+    background: var(--white); border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06);
+    padding: 16px 18px; min-width: 280px; z-index: 1000;
+    font-family: var(--font); display: none;
+  }
+  #tweaks.open { display: block; }
+  #tweaks h4 { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg3); font-weight: 700; }
+  #tweaks .opts { display: flex; gap: 6px; background: var(--grey-100); padding: 4px; border-radius: 999px; }
+  #tweaks .opts button {
+    flex: 1; border: none; background: transparent; padding: 8px 10px;
+    border-radius: 999px; font: 700 12px var(--font); cursor: pointer; color: var(--fg);
+  }
+  #tweaks .opts button.active { background: var(--white); box-shadow: 0 1px 3px rgba(0,0,0,0.1); color: var(--red); }
+  #tweaks .close {
+    position: absolute; top: 8px; right: 10px; background: transparent; border: none;
+    font-size: 18px; cursor: pointer; color: var(--fg3);
+  }
+
+  /* Mode: calm — turn red dividers into pink, keep cover+closing red */
+  body.mode-calm section.red:not(.keep-red) { background: var(--pink); color: var(--black); }
+  body.mode-calm section.red:not(.keep-red) .eyebrow { color: var(--red); }
+  body.mode-calm section.red:not(.keep-red) .lead { color: rgba(0,0,0,0.7); }
+  body.mode-calm section.red:not(.keep-red) .pageno { color: rgba(0,0,0,0.45); }
+  body.mode-calm section.red:not(.keep-red) .corner { border-color: var(--red); opacity: 0.6; }
+  body.mode-calm section.red:not(.keep-red) .stat-label { color: rgba(0,0,0,0.55); }
+  body.mode-calm section.red:not(.keep-red) .bug { color: var(--black); }
+  body.mode-calm section.red:not(.keep-red) .bug::after { background: var(--red); }
+  body.mode-calm section.red:not(.keep-red) .trama { background-image: radial-gradient(circle, rgba(0,0,0,0.18) 2px, transparent 2.4px); }
+
+  /* Mode: bold — turn pink and cream sections into red */
+  body.mode-bold section.pink, body.mode-bold section.cream { background: var(--red); color: var(--white); }
+  body.mode-bold section.pink .eyebrow, body.mode-bold section.cream .eyebrow { color: var(--pink); }
+  body.mode-bold section.pink .lead, body.mode-bold section.cream .lead { color: rgba(255,255,255,0.85); }
+  body.mode-bold section.pink .body, body.mode-bold section.cream .body { color: rgba(255,255,255,0.85); }
+  body.mode-bold section.pink .bug, body.mode-bold section.cream .bug { color: var(--white); }
+  body.mode-bold section.pink .bug::after, body.mode-bold section.cream .bug::after { background: var(--white); }
+  body.mode-bold section.pink .card, body.mode-bold section.cream .card { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); color: var(--white); }
+  body.mode-bold section.pink .card p, body.mode-bold section.cream .card p { color: rgba(255,255,255,0.82); }
+  body.mode-bold section.pink .card .num, body.mode-bold section.cream .card .num { color: var(--pink); }
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       01 · COVER
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="01 · Cover" class="red cover keep-red">
+    <div class="trama"></div>
+    <div class="topbar">
+      <span class="wordmark">Samplia</span>
+      <span class="meta">Presentación corporativa · 2026</span>
+    </div>
+    <div>
+      <div style="font-weight:300; font-style:italic; font-size:240px; line-height:0.92; letter-spacing:-0.03em;">
+        Turning <em style="font-style:normal; font-weight:800;">tryers</em><br>into buyers.
+      </div>
+      <div style="margin-top:48px; font-weight:600; font-size:34px; letter-spacing:0.04em; max-width:30ch; opacity:0.92;">
+        Plataforma líder en branding-sampling experiencial. Phygital. Personalizado. Medible.
+      </div>
+    </div>
+    <div class="footer">
+      <span>samplia.com</span>
+      <span>@samplia_media</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       02 · MANIFIESTO
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="02 · Manifiesto" class="pink">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="height:100%; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow" style="margin-bottom:48px;">Manifiesto</div>
+      <div class="quote-block">
+        Conectar de forma <em>innovadora</em> marcas y consumidores a través de experiencias <em>disruptivas</em>.
+      </div>
+    </div>
+    <span class="pageno">02 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       03 · QUIÉNES SOMOS — divider
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="03 · Quiénes somos" class="red divider">
+    <span class="corner tl"></span>
+    <span class="corner br"></span>
+    <div class="top">
+      <span class="bug on-red">Samplia</span>
+      <span class="agenda"><b>01 · Quiénes somos</b><span>02 · Problema</span><span>03 · Solución</span><span>04 · Canales</span><span>05 · App</span><span>06 · Datos</span></span>
+    </div>
+    <div class="num-row" style="align-items:flex-end;">
+      <span class="megnum">01</span>
+      <span class="label">Quiénes<br><em>somos</em>.</span>
+    </div>
+    <span class="pageno on-red">03 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       04 · HISTORIA — split with image slot
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="04 · Historia">
+    <span class="bug">Samplia</span>
+    <div class="channel">
+      <div class="left">
+        <div></div>
+        <div class="stack">
+          <span class="eyebrow">Nuestra historia</span>
+          <h1 class="h1">Sastres del<br><em>sampling.</em></h1>
+          <p class="lead" style="margin-top:28px;">
+            Diseñamos campañas a medida que generan alto impacto para las marcas y experiencias memorables para los consumidores.
+          </p>
+        </div>
+        <div></div>
+      </div>
+      <div class="right">
+        <image-slot id="historia-hero" placeholder="Foto de equipo / oficina" shape="rect"></image-slot>
+      </div>
+    </div>
+    <span class="pageno">04 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       05 · MISIÓN
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="05 · Misión">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="height:100%; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow" style="margin-bottom:36px;">Misión</div>
+      <div class="h1" style="max-width:22ch;">
+        Conectar marcas y<br>consumidores a través de<br><em>experiencias disruptivas.</em>
+      </div>
+    </div>
+    <span class="pageno">05 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       06 · VISIÓN
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="06 · Visión" class="cream">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="height:100%; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow" style="margin-bottom:36px;">Visión</div>
+      <div class="h1" style="max-width:24ch;">
+        Ser la plataforma líder<br>en soluciones de<br><em>branding-sampling experiencial.</em>
+      </div>
+    </div>
+    <span class="pageno">06 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       07 · VALORES — 6 cards
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="07 · Valores">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="display:flex; flex-direction:column; height:100%;">
+      <div class="row" style="justify-content:space-between; align-items:flex-end; margin-bottom:60px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:18px;">Nuestros valores</div>
+          <div class="h2">Cómo trabajamos.</div>
+        </div>
+        <div class="body" style="max-width:24ch; text-align:right;">Seis principios que guían cada campaña que diseñamos.</div>
+      </div>
+      <div class="cards-3" style="flex:1;">
+        <div class="card"><span class="num">01</span><h3>Somos sastres.</h3><p>Campañas a medida, personalizadas hasta el último detalle.</p></div>
+        <div class="card"><span class="num">02</span><h3>Búsqueda de la excelencia.</h3><p>Buscamos la perfección en todo lo que hacemos.</p></div>
+        <div class="card"><span class="num">03</span><h3>Innovación sensorial.</h3><p>Soluciones creativas y de alto impacto para marca y consumidor.</p></div>
+        <div class="card"><span class="num">04</span><h3>Orientación al dato.</h3><p>Insights accionables para decisiones informadas.</p></div>
+        <div class="card"><span class="num">05</span><h3>Agilidad.</h3><p>Nos movemos al ritmo de marcas y usuarios dinámicos.</p></div>
+        <div class="card"><span class="num">06</span><h3>Compromiso.</h3><p>Profundamente comprometidos con la calidad de cada entrega.</p></div>
+      </div>
+    </div>
+    <span class="pageno">07 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       08 · PERSONALIDAD
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="08 · Personalidad" class="pink">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="display:flex; flex-direction:column; height:100%;">
+      <div class="eyebrow" style="margin-bottom:24px;">Personalidad de marca</div>
+      <div class="h2" style="margin-bottom:80px; max-width:20ch;">Innovadora,<br>disruptiva, ágil.</div>
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:32px; flex:1;">
+        <div><div style="font-weight:900; font-size:120px; line-height:1; color:var(--red); letter-spacing:-0.03em;">·</div><h3 style="font-weight:800; font-size:36px; letter-spacing:-0.01em;">Innovadora</h3><p style="font-size:22px; color:rgba(0,0,0,0.65); margin-top:8px;">Soluciones originales que sorprenden.</p></div>
+        <div><div style="font-weight:900; font-size:120px; line-height:1; color:var(--red); letter-spacing:-0.03em;">·</div><h3 style="font-weight:800; font-size:36px; letter-spacing:-0.01em;">Ágil</h3><p style="font-size:22px; color:rgba(0,0,0,0.65); margin-top:8px;">Rápidos para adaptarnos al mercado.</p></div>
+        <div><div style="font-weight:900; font-size:120px; line-height:1; color:var(--red); letter-spacing:-0.03em;">·</div><h3 style="font-weight:800; font-size:36px; letter-spacing:-0.01em;">Comprometida</h3><p style="font-size:22px; color:rgba(0,0,0,0.65); margin-top:8px;">Enfocada en cumplir expectativas.</p></div>
+        <div><div style="font-weight:900; font-size:120px; line-height:1; color:var(--red); letter-spacing:-0.03em;">·</div><h3 style="font-weight:800; font-size:36px; letter-spacing:-0.01em;">Personalizada</h3><p style="font-size:22px; color:rgba(0,0,0,0.65); margin-top:8px;">Cada campaña, única y a medida.</p></div>
+        <div><div style="font-weight:900; font-size:120px; line-height:1; color:var(--red); letter-spacing:-0.03em;">·</div><h3 style="font-weight:800; font-size:36px; letter-spacing:-0.01em;">Orientada al resultado</h3><p style="font-size:22px; color:rgba(0,0,0,0.65); margin-top:8px;">Insights útiles para la estrategia.</p></div>
+      </div>
+    </div>
+    <span class="pageno">08 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       09 · EL PROBLEMA — divider
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="09 · El problema" class="red divider">
+    <span class="corner tl"></span>
+    <span class="corner br"></span>
+    <div class="top">
+      <span class="bug on-red">Samplia</span>
+      <span class="agenda"><span>01 · Quiénes somos</span><b>02 · Problema</b><span>03 · Solución</span><span>04 · Canales</span><span>05 · App</span><span>06 · Datos</span></span>
+    </div>
+    <div class="num-row" style="align-items:flex-end;">
+      <span class="megnum">02</span>
+      <span class="label">El sampling<br>tradicional<br><em>está roto.</em></span>
+    </div>
+    <span class="pageno on-red">09 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       10 · STAT — 92% sin medir
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="10 · Sampling sin medir">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="height:100%; display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:60px;">
+      <div>
+        <div class="stat-big" style="color:var(--red);">92<span style="font-size:160px; vertical-align:top; line-height:1.2; margin-left:8px;">%</span></div>
+        <div class="stat-label">de las muestras tradicionales se entregan a ciegas</div>
+      </div>
+      <div class="stack">
+        <div class="eyebrow">El problema</div>
+        <h2 class="h2">Repartes producto.<br><em>No sabes a quién.</em></h2>
+        <p class="body" style="margin-top:18px; max-width:34ch;">
+          El sampling clásico —buzoneo, encartes, azafatas en calle— mueve mucho stock pero deja a la marca sin perfil de receptor, sin feedback, sin conversión medible.
+        </p>
+      </div>
+    </div>
+    <span class="pageno">10 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       11 · COMPARATIVA — antes / ahora
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="11 · Antes vs. ahora">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="height:100%; display:flex; flex-direction:column;">
+      <div class="eyebrow" style="margin-bottom:24px;">Comparativa</div>
+      <h2 class="h2" style="margin-bottom:60px;">Lo que cambia con phygital.</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px; flex:1;">
+        <div style="background:var(--grey-100); border-radius:28px; padding:48px; display:flex; flex-direction:column; gap:24px;">
+          <div class="small" style="color:var(--grey-500);">Sampling tradicional</div>
+          <h3 style="font-size:54px; font-weight:800; letter-spacing:-0.01em; color:var(--fg);">Repartes<br>y rezas.</h3>
+          <ul class="checklist" style="font-size:24px; padding:0; margin-top:16px;">
+            <li>Sin perfil de receptor</li>
+            <li>Sin trazabilidad</li>
+            <li>Conversión no medible</li>
+            <li>Stock perdido</li>
+          </ul>
+        </div>
+        <div style="background:var(--red); color:var(--white); border-radius:28px; padding:48px; display:flex; flex-direction:column; gap:24px;">
+          <div class="small" style="color:rgba(255,255,255,0.75);">Phygital sampling · Samplia</div>
+          <h3 style="font-size:54px; font-weight:800; letter-spacing:-0.01em;">Convocas,<br>mides, decides.</h3>
+          <ul class="checklist" style="font-size:24px; padding:0; margin-top:16px;">
+            <li style="color:#fff;">Receptor segmentado y conocido</li>
+            <li style="color:#fff;">Trazabilidad punto a punto</li>
+            <li style="color:#fff;">Insights de conversión</li>
+            <li style="color:#fff;">Cero stock desperdiciado</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <style>section[data-label="11 · Antes vs. ahora"] .checklist li::before { background: var(--red); } section[data-label="11 · Antes vs. ahora"] .checklist li:nth-child(n) { color: var(--fg2); } section[data-label="11 · Antes vs. ahora"] [style*="--red"] .checklist li::before { background: var(--white); }</style>
+    <span class="pageno">11 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       12 · NUESTRA SOLUCIÓN — divider
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="12 · Nuestra solución" class="red divider">
+    <span class="corner tl"></span>
+    <span class="corner br"></span>
+    <div class="top">
+      <span class="bug on-red">Samplia</span>
+      <span class="agenda"><span>01 · Quiénes somos</span><span>02 · Problema</span><b>03 · Solución</b><span>04 · Canales</span><span>05 · App</span><span>06 · Datos</span></span>
+    </div>
+    <div class="num-row" style="align-items:flex-end;">
+      <span class="megnum">03</span>
+      <span class="label">Phygital<br><em>sampling.</em></span>
+    </div>
+    <span class="pageno on-red">12 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       13 · DEFINICIÓN
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="13 · Definición">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="height:100%; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow" style="margin-bottom:36px;">Qué es phygital sampling</div>
+      <div class="quote-block" style="font-size:110px;">
+        Sampling físico con <em>capa digital</em>: convocamos a través de la app, entregamos en nuestros puntos y medimos cada interacción.
+      </div>
+    </div>
+    <span class="pageno">13 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       14 · CÓMO FUNCIONA — 3 pasos
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="14 · Cómo funciona">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="display:flex; flex-direction:column; height:100%;">
+      <div class="row" style="justify-content:space-between; align-items:flex-end; margin-bottom:80px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:18px;">Cómo funciona</div>
+          <div class="h2">Tres pasos. <em>Cero fricción.</em></div>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; flex:1;">
+        <div class="step">
+          <div class="num-big">01</div>
+          <h3 style="font-weight:800; font-size:54px; letter-spacing:-0.01em; margin-top:32px;">Convoca.</h3>
+          <p class="body" style="margin-top:14px; max-width:24ch;">La marca lanza su campaña en la app. Los usuarios la descubren por geo, intereses y perfil.</p>
+        </div>
+        <div class="step">
+          <div class="num-big">02</div>
+          <h3 style="font-weight:800; font-size:54px; letter-spacing:-0.01em; margin-top:32px;">Entrega.</h3>
+          <p class="body" style="margin-top:14px; max-width:24ch;">Reclaman su muestra en máquina, pop-up, evento o retailer con un código QR único.</p>
+        </div>
+        <div class="step">
+          <div class="num-big">03</div>
+          <h3 style="font-weight:800; font-size:54px; letter-spacing:-0.01em; margin-top:32px;">Mide.</h3>
+          <p class="body" style="margin-top:14px; max-width:24ch;">Cada interacción se convierte en dato accionable: perfil, recogida, valoración, recompra.</p>
+        </div>
+      </div>
+    </div>
+    <span class="pageno">14 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       15 · CANALES — divider
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="15 · Canales" class="red divider">
+    <span class="corner tl"></span>
+    <span class="corner br"></span>
+    <div class="top">
+      <span class="bug on-red">Samplia</span>
+      <span class="agenda"><span>01 · Quiénes somos</span><span>02 · Problema</span><span>03 · Solución</span><b>04 · Canales</b><span>05 · App</span><span>06 · Datos</span></span>
+    </div>
+    <div class="num-row" style="align-items:flex-end;">
+      <span class="megnum">04</span>
+      <span class="label">Cuatro<br><em>canales.</em><br>Una red.</span>
+    </div>
+    <span class="pageno on-red">15 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       16 · POP-UP STORES
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="16 · Pop-up stores">
+    <div class="channel">
+      <div class="left">
+        <span class="bug">Samplia</span>
+        <div class="stack">
+          <div class="eyebrow">Canal 01 · Pop-up stores</div>
+          <h1 class="h1">Una tienda<br>que <em>aparece</em>.</h1>
+          <p class="lead">Espacios efímeros diseñados a medida de marca y campaña, en ubicaciones de máxima afluencia.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+          <div><div class="stat-mid" style="font-size:80px; color:var(--red);">14</div><div class="stat-label">Pop-ups<br>activos</div></div>
+          <div><div class="stat-mid" style="font-size:80px; color:var(--red);">7</div><div class="stat-label">Ciudades<br>España</div></div>
+        </div>
+      </div>
+      <div class="right">
+        <image-slot id="canal-popup" placeholder="Foto pop-up store" shape="rect"></image-slot>
+      </div>
+    </div>
+    <span class="pageno">16 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       17 · MÁQUINAS
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="17 · Máquinas de sampling">
+    <div class="channel">
+      <div class="left" style="background:var(--pink);">
+        <span class="bug">Samplia</span>
+        <div class="stack">
+          <div class="eyebrow">Canal 02 · Máquinas</div>
+          <h1 class="h1">Sampling<br><em>24/7</em>.</h1>
+          <p class="lead" style="color:rgba(0,0,0,0.7);">Máquinas vending de muestreo desplegadas en centros comerciales, universidades y estaciones. Recogida instantánea con QR.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+          <div><div class="stat-mid" style="font-size:80px; color:var(--red);">42</div><div class="stat-label" style="color:rgba(0,0,0,0.6);">Máquinas<br>desplegadas</div></div>
+          <div><div class="stat-mid" style="font-size:80px; color:var(--red);">24h</div><div class="stat-label" style="color:rgba(0,0,0,0.6);">Disponibilidad<br>diaria</div></div>
+        </div>
+      </div>
+      <div class="right">
+        <image-slot id="canal-maquina" placeholder="Foto máquina sampling" shape="rect"></image-slot>
+      </div>
+    </div>
+    <span class="pageno">17 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       18 · EVENTOS
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="18 · Eventos">
+    <div class="channel">
+      <div class="left">
+        <span class="bug">Samplia</span>
+        <div class="stack">
+          <div class="eyebrow">Canal 03 · Eventos</div>
+          <h1 class="h1">Activación<br>en <em>vivo</em>.</h1>
+          <p class="lead">Presencia de marca en festivales, ferias y eventos sectoriales. Equipo propio, set-up llave en mano.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+          <div><div class="stat-mid" style="font-size:80px; color:var(--red);">80+</div><div class="stat-label">Eventos<br>al año</div></div>
+          <div><div class="stat-mid" style="font-size:80px; color:var(--red);">120</div><div class="stat-label">Staff<br>certificado</div></div>
+        </div>
+      </div>
+      <div class="right">
+        <image-slot id="canal-evento" placeholder="Foto evento / activación" shape="rect"></image-slot>
+      </div>
+    </div>
+    <span class="pageno">18 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       19 · RETAILERS
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="19 · Retailers">
+    <div class="channel">
+      <div class="left" style="background:var(--cream);">
+        <span class="bug">Samplia</span>
+        <div class="stack">
+          <div class="eyebrow">Canal 04 · Retailers</div>
+          <h1 class="h1">Dentro de<br>la <em>tienda</em>.</h1>
+          <p class="lead" style="color:rgba(0,0,0,0.7);">Integración en grandes superficies y retailers premium: experiencia guiada, sampling asistido, recogida en punto de venta.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+          <div><div class="stat-mid" style="font-size:80px; color:var(--red);">6</div><div class="stat-label" style="color:rgba(0,0,0,0.6);">Cadenas<br>partner</div></div>
+          <div><div class="stat-mid" style="font-size:80px; color:var(--red);">200+</div><div class="stat-label" style="color:rgba(0,0,0,0.6);">Puntos<br>de venta</div></div>
+        </div>
+      </div>
+      <div class="right">
+        <image-slot id="canal-retail" placeholder="Foto retailer / corner" shape="rect"></image-slot>
+      </div>
+    </div>
+    <span class="pageno">19 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       20 · LA APP — divider
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="20 · La app Samplia" class="red divider">
+    <span class="corner tl"></span>
+    <span class="corner br"></span>
+    <div class="top">
+      <span class="bug on-red">Samplia</span>
+      <span class="agenda"><span>01 · Quiénes somos</span><span>02 · Problema</span><span>03 · Solución</span><span>04 · Canales</span><b>05 · App</b><span>06 · Datos</span></span>
+    </div>
+    <div class="num-row" style="align-items:flex-end;">
+      <span class="megnum">05</span>
+      <span class="label">La app<br><em>Samplia.</em></span>
+    </div>
+    <span class="pageno on-red">20 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       21 · APP — descubre / reclama / disfruta (3 phones)
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="21 · App · Tres pasos">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="display:flex; flex-direction:column; height:100%;">
+      <div class="row" style="justify-content:space-between; align-items:flex-end; margin-bottom:50px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:18px;">La app · Tres pasos</div>
+          <div class="h2">Descubre. Reclama. <em>Disfruta.</em></div>
+        </div>
+        <div class="body" style="max-width:28ch; text-align:right;">El canal donde convocamos a 2,4M+ de tryers. iOS · Android.</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:60px; flex:1; align-items:end;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:28px;">
+          <div class="phone"><div class="notch"></div><div class="screen"><image-slot id="app-screen-1" placeholder="Pantalla 'Descubre'" shape="rect"></image-slot></div></div>
+          <div style="text-align:center;">
+            <div style="font-weight:800; font-size:32px; letter-spacing:-0.01em;">Descubre</div>
+            <div style="font-size:20px; color:var(--fg2); margin-top:6px;">Campañas cerca de ti, segmentadas por perfil.</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:28px;">
+          <div class="phone"><div class="notch"></div><div class="screen"><image-slot id="app-screen-2" placeholder="Pantalla 'Reclama'" shape="rect"></image-slot></div></div>
+          <div style="text-align:center;">
+            <div style="font-weight:800; font-size:32px; letter-spacing:-0.01em;">Reclama</div>
+            <div style="font-size:20px; color:var(--fg2); margin-top:6px;">Reserva la muestra con un toque. QR único.</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:28px;">
+          <div class="phone"><div class="notch"></div><div class="screen"><image-slot id="app-screen-3" placeholder="Pantalla 'Disfruta'" shape="rect"></image-slot></div></div>
+          <div style="text-align:center;">
+            <div style="font-weight:800; font-size:32px; letter-spacing:-0.01em;">Disfruta</div>
+            <div style="font-size:20px; color:var(--fg2); margin-top:6px;">Valora la experiencia, desbloquea recompensas.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="pageno">21 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       22 · APP — DESCUBRE (deep dive)
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="22 · App · Descubre" class="pink">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; height:100%;">
+      <div class="stack">
+        <div class="eyebrow">App · Descubre</div>
+        <h1 class="h1">El feed<br><em>relevante</em>.</h1>
+        <p class="lead" style="color:rgba(0,0,0,0.7);">
+          La app aprende qué muestras valora cada usuario y le propone solo lo que importa. Más conversión por impacto.
+        </p>
+        <ul class="checklist" style="font-size:26px; margin-top:24px; padding:0;">
+          <li>Geo-segmentación a nivel barrio</li>
+          <li>Recomendación por perfil declarado</li>
+          <li>Push contextual de campañas live</li>
+        </ul>
+      </div>
+      <div style="display:flex; justify-content:center;">
+        <div class="phone"><div class="notch"></div><div class="screen"><image-slot id="app-deep-descubre" placeholder="Pantalla 'Descubre'" shape="rect"></image-slot></div></div>
+      </div>
+    </div>
+    <span class="pageno">22 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       23 · APP — RECLAMA
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="23 · App · Reclama">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; height:100%;">
+      <div style="display:flex; justify-content:center;">
+        <div class="phone"><div class="notch"></div><div class="screen"><image-slot id="app-deep-reclama" placeholder="Pantalla 'Reclama' / QR" shape="rect"></image-slot></div></div>
+      </div>
+      <div class="stack">
+        <div class="eyebrow">App · Reclama</div>
+        <h1 class="h1">QR único<br>por <em>tryer</em>.</h1>
+        <p class="lead">Cada reserva genera un código personal y trazable. Sin colas, sin fricción, sin duplicados.</p>
+        <ul class="checklist" style="font-size:26px; margin-top:24px; padding:0;">
+          <li>Validación instantánea en máquina o staff</li>
+          <li>Contador de caducidad por reserva</li>
+          <li>Cero stock fuera de control</li>
+        </ul>
+      </div>
+    </div>
+    <span class="pageno">23 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       24 · DATOS — divider
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="24 · Datos & Insights" class="red divider">
+    <span class="corner tl"></span>
+    <span class="corner br"></span>
+    <div class="top">
+      <span class="bug on-red">Samplia</span>
+      <span class="agenda"><span>01 · Quiénes somos</span><span>02 · Problema</span><span>03 · Solución</span><span>04 · Canales</span><span>05 · App</span><b>06 · Datos</b></span>
+    </div>
+    <div class="num-row" style="align-items:flex-end;">
+      <span class="megnum">06</span>
+      <span class="label">Datos &amp;<br><em>insights</em>.</span>
+    </div>
+    <span class="pageno on-red">24 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       25 · QUÉ MEDIMOS — 4 cards
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="25 · Qué medimos">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="display:flex; flex-direction:column; height:100%;">
+      <div class="row" style="justify-content:space-between; align-items:flex-end; margin-bottom:60px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:18px;">Qué medimos</div>
+          <div class="h2">Cada interacción,<br>un <em>dato accionable</em>.</div>
+        </div>
+      </div>
+      <div class="cards-4" style="flex:1;">
+        <div class="card"><span class="num">QUIÉN</span><h3>Perfil del tryer.</h3><p>Edad, género, intereses, comportamiento previo, frecuencia de uso de la app.</p></div>
+        <div class="card"><span class="num">DÓNDE</span><h3>Ubicación y canal.</h3><p>Mapas de calor por punto de entrega, performance por canal y por zona.</p></div>
+        <div class="card"><span class="num">CUÁNDO</span><h3>Momento de consumo.</h3><p>Día, hora y velocidad de redención. Picos de demanda accionables.</p></div>
+        <div class="card"><span class="num">QUÉ TAL</span><h3>Valoración y NPS.</h3><p>Feedback post-recogida, intención de recompra, opt-in a futuras campañas.</p></div>
+      </div>
+    </div>
+    <span class="pageno">25 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       26 · DASHBOARD MOCKUP
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="26 · Dashboard de marca" class="cream">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="display:grid; grid-template-columns:1fr 1.4fr; gap:60px; height:100%; align-items:center;">
+      <div class="stack">
+        <div class="eyebrow">Dashboard de marca</div>
+        <h1 class="h1" style="font-size:110px;">Tus datos,<br><em>en tiempo real.</em></h1>
+        <p class="lead" style="color:rgba(0,0,0,0.7);">Cada cliente accede a un panel propio con KPIs de campaña actualizados al minuto.</p>
+      </div>
+      <div class="dash">
+        <div class="panel" style="grid-row: 1 / span 2;">
+          <h4>Recogidas por hora · esta semana</h4>
+          <div class="bar">
+            <div style="height:35%"></div><div style="height:55%"></div><div style="height:48%"></div>
+            <div style="height:72%"></div><div style="height:88%"></div><div style="height:64%"></div>
+            <div style="height:78%"></div><div style="height:42%"></div><div style="height:60%"></div>
+            <div style="height:90%"></div><div style="height:74%"></div><div style="height:52%"></div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px;">
+            <div><div style="font-weight:800; font-size:36px; letter-spacing:-0.02em;">12.482</div><div class="small" style="font-size:12px;">Reclamadas</div></div>
+            <div><div style="font-weight:800; font-size:36px; letter-spacing:-0.02em;">94%</div><div class="small" style="font-size:12px;">Tasa de recogida</div></div>
+            <div><div style="font-weight:800; font-size:36px; letter-spacing:-0.02em;">4,6</div><div class="small" style="font-size:12px;">Valoración media</div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h4>Top canales</h4>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
+            <div style="display:flex; justify-content:space-between; font-size:18px;"><span>Máquinas</span><span style="font-weight:700;">38%</span></div>
+            <div style="height:6px; background:#e6e6e6; border-radius:99;"><div style="width:38%; height:100%; background:var(--red); border-radius:99;"></div></div>
+            <div style="display:flex; justify-content:space-between; font-size:18px;"><span>Pop-ups</span><span style="font-weight:700;">29%</span></div>
+            <div style="height:6px; background:#e6e6e6; border-radius:99;"><div style="width:29%; height:100%; background:var(--rose); border-radius:99;"></div></div>
+            <div style="display:flex; justify-content:space-between; font-size:18px;"><span>Retailers</span><span style="font-weight:700;">22%</span></div>
+            <div style="height:6px; background:#e6e6e6; border-radius:99;"><div style="width:22%; height:100%; background:#dc97ad; border-radius:99;"></div></div>
+            <div style="display:flex; justify-content:space-between; font-size:18px;"><span>Eventos</span><span style="font-weight:700;">11%</span></div>
+            <div style="height:6px; background:#e6e6e6; border-radius:99;"><div style="width:11%; height:100%; background:#f1d8de; border-radius:99;"></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h4>Top perfil</h4>
+          <div style="font-weight:800; font-size:38px; letter-spacing:-0.02em; margin-top:8px;">25–34 · F</div>
+          <div style="font-size:16px; color:var(--fg2); margin-top:4px;">Madrid, Barcelona, Valencia</div>
+        </div>
+      </div>
+    </div>
+    <span class="pageno">26 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       27 · CIFRAS / TRACTION
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="27 · Cifras" class="red keep-red">
+    <span class="bug on-red">Samplia</span>
+    <div class="pad" style="display:flex; flex-direction:column; height:100%; justify-content:center;">
+      <div class="eyebrow" style="color:var(--pink); margin-bottom:60px;">Cifras 2025</div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:60px; align-items:end;">
+        <div>
+          <div class="stat-big" style="font-size:220px;">2,4M</div>
+          <div class="stat-label">Tryers en la app</div>
+        </div>
+        <div>
+          <div class="stat-big" style="font-size:220px;">1.800K</div>
+          <div class="stat-label">Muestras entregadas</div>
+        </div>
+        <div>
+          <div class="stat-big" style="font-size:220px;">120+</div>
+          <div class="stat-label">Marcas confiando</div>
+        </div>
+        <div>
+          <div class="stat-big" style="font-size:220px;">12</div>
+          <div class="stat-label">Ciudades activas</div>
+        </div>
+      </div>
+      <div class="small" style="margin-top:80px; color:rgba(255,255,255,0.6);">* Cifras ilustrativas — sustituir por datos reales.</div>
+    </div>
+    <span class="pageno on-red">27 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       28 · MARCAS QUE CONFÍAN
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="28 · Marcas que confían">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="display:flex; flex-direction:column; height:100%;">
+      <div class="row" style="justify-content:space-between; align-items:flex-end; margin-bottom:60px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:18px;">Marcas que confían en Samplia</div>
+          <div class="h2">Cosmética, FMCG,<br>moda y <em>más</em>.</div>
+        </div>
+        <div class="body" style="max-width:24ch; text-align:right;">Más de 120 marcas han activado campañas con nosotros.</div>
+      </div>
+      <div class="logos" style="flex:1; grid-template-columns:repeat(5, 1fr); grid-auto-rows:1fr;">
+        <div class="cell"><span class="ph">Cliente 01</span></div>
+        <div class="cell"><span class="ph">Cliente 02</span></div>
+        <div class="cell"><span class="ph">Cliente 03</span></div>
+        <div class="cell"><span class="ph">Cliente 04</span></div>
+        <div class="cell"><span class="ph">Cliente 05</span></div>
+        <div class="cell"><span class="ph">Cliente 06</span></div>
+        <div class="cell"><span class="ph">Cliente 07</span></div>
+        <div class="cell"><span class="ph">Cliente 08</span></div>
+        <div class="cell"><span class="ph">Cliente 09</span></div>
+        <div class="cell"><span class="ph">Cliente 10</span></div>
+        <div class="cell"><span class="ph">Cliente 11</span></div>
+        <div class="cell"><span class="ph">Cliente 12</span></div>
+        <div class="cell"><span class="ph">Cliente 13</span></div>
+        <div class="cell"><span class="ph">Cliente 14</span></div>
+        <div class="cell"><span class="ph">Cliente 15</span></div>
+      </div>
+    </div>
+    <span class="pageno">28 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       29 · POR QUÉ SAMPLIA
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="29 · Por qué Samplia" class="pink">
+    <span class="bug">Samplia</span>
+    <div class="pad" style="display:flex; flex-direction:column; height:100%;">
+      <div class="row" style="justify-content:space-between; align-items:flex-end; margin-bottom:60px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:18px;">Por qué Samplia</div>
+          <div class="h2">Cuatro razones<br><em>para empezar</em>.</div>
+        </div>
+      </div>
+      <div class="cards-4" style="grid-template-columns:repeat(4, 1fr); flex:1;">
+        <div class="card" style="background:rgba(255,255,255,0.7);"><span class="num">01</span><h3>Red propia.</h3><p>Pop-ups, máquinas, eventos y retailers bajo una sola plataforma.</p></div>
+        <div class="card" style="background:rgba(255,255,255,0.7);"><span class="num">02</span><h3>App de 2,4M.</h3><p>Audiencia activa y segmentable desde el día uno.</p></div>
+        <div class="card" style="background:rgba(255,255,255,0.7);"><span class="num">03</span><h3>Dato accionable.</h3><p>Dashboard de marca con KPIs en tiempo real.</p></div>
+        <div class="card" style="background:rgba(255,255,255,0.7);"><span class="num">04</span><h3>A medida.</h3><p>Cada campaña diseñada como un traje. Sastrería de marca.</p></div>
+      </div>
+    </div>
+    <span class="pageno">29 / 30</span>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       30 · CIERRE / CTA
+       ═══════════════════════════════════════════════════════════ -->
+  <section data-label="30 · Empecemos" class="red cover keep-red">
+    <div class="trama"></div>
+    <div class="topbar">
+      <span class="wordmark">Samplia</span>
+      <span class="meta">Gracias</span>
+    </div>
+    <div>
+      <div style="font-weight:300; font-style:italic; font-size:200px; line-height:0.95; letter-spacing:-0.03em;">
+        <em style="font-style:normal; font-weight:800;">Empecemos.</em>
+      </div>
+      <div style="margin-top:48px; font-weight:500; font-size:32px; letter-spacing:0.04em; max-width:30ch; opacity:0.92;">
+        Tu próxima campaña phygital. Diseñada a medida.
+      </div>
+    </div>
+    <div class="footer" style="display:grid; grid-template-columns:repeat(3,1fr); gap:60px; align-items:flex-end;">
+      <div>
+        <div class="small" style="color:rgba(255,255,255,0.6);">Habla con nosotros</div>
+        <div style="font-weight:800; font-size:36px; letter-spacing:-0.01em; margin-top:6px;">hola@samplia.com</div>
+      </div>
+      <div>
+        <div class="small" style="color:rgba(255,255,255,0.6);">Madrid · Barcelona</div>
+        <div style="font-weight:800; font-size:36px; letter-spacing:-0.01em; margin-top:6px;">+34 91 000 00 00</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="small" style="color:rgba(255,255,255,0.6);">Síguenos</div>
+        <div style="font-weight:800; font-size:36px; letter-spacing:-0.01em; margin-top:6px;">@samplia_media</div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     Tweaks panel — background mix
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+  // Tweak defaults stored as JSON for host persistence.
+  const TWEAKS = /*EDITMODE-BEGIN*/{
+    "bgMode": "calm"
+  }/*EDITMODE-END*/;
+
+  const applyMode = (m) => {
+    document.body.classList.remove('mode-mix', 'mode-calm', 'mode-bold');
+    document.body.classList.add('mode-' + m);
+  };
+  applyMode(TWEAKS.bgMode);
+
+  // Build panel
+  const panel = document.createElement('div');
+  panel.id = 'tweaks';
+  panel.innerHTML = `
+    <button class="close" aria-label="Cerrar">×</button>
+    <h4>Estilo de fondos</h4>
+    <div class="opts" role="radiogroup">
+      <button data-m="calm">Calmado</button>
+      <button data-m="mix">Mixto</button>
+      <button data-m="bold">Atrevido</button>
+    </div>
+    <p style="font-size:11px; color:#999; margin:10px 0 0; line-height:1.4;">
+      <b>Calmado</b>: dividers en rosa.<br>
+      <b>Mixto</b>: el diseño actual.<br>
+      <b>Atrevido</b>: más rojo a tope.
+    </p>
+  `;
+  document.body.appendChild(panel);
+
+  const setActive = (m) => panel.querySelectorAll('[data-m]').forEach(b =>
+    b.classList.toggle('active', b.dataset.m === m));
+  setActive(TWEAKS.bgMode);
+
+  panel.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+    const m = b.dataset.m;
+    applyMode(m); setActive(m);
+    try { window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { bgMode: m } }, '*'); } catch (e) {}
+  });
+
+  panel.querySelector('.close').onclick = () => {
+    panel.classList.remove('open');
+    try { window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*'); } catch (e) {}
+  };
+
+  // Edit-mode protocol
+  window.addEventListener('message', (e) => {
+    const t = e.data && e.data.type;
+    if (t === '__activate_edit_mode')   panel.classList.add('open');
+    if (t === '__deactivate_edit_mode') panel.classList.remove('open');
+  });
+  try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch (e) {}
+</script>
+
+<script src="slides/deck-stage.js"></script>
+<script src="slides/image-slot.js"></script>
+</body>
+</html>

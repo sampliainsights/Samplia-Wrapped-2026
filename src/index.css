@@ -1,16 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Syne", sans-serif;
-  --font-sans: "Poppins", sans-serif;
-  --font-mono: "Space Mono", monospace;
+  --font-display: "Raleway", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Raleway", "Helvetica Neue", Arial, sans-serif;
+  --font-ui: "Inter", "Raleway", "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  --samplia-red-700: #c73346;
+  --samplia-red-800: #7a1f2a;
+  --samplia-red-500: #cb4a5f;
+  --samplia-red-300: #dc97ad;
+  --samplia-red-100: #f1d8de;
+  --samplia-pink-50: #faecef;
+  --samplia-cream: #f7f4ef;
+  --samplia-black: #0a0a0a;
+  --samplia-white: #ffffff;
+  --samplia-grey-100: #f2f2f2;
+  --samplia-grey-200: #e6e6e6;
+  --samplia-grey-500: #666666;
+  --samplia-fg2: #5a5a5a;
 }
 
 @layer base {
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #0b0b0f;
+    background-color: #0a0a0a;
     overscroll-behavior: none;
   }
 
@@ -22,64 +38,84 @@
   }
 }
 
-/* Tactile print-poster film grain via inline SVG data URI */
-.poster-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+.font-ui {
+  font-family: var(--font-ui);
 }
 
-/* Subtle architectural grid overlay for Cyber/Digital & Bento motifs */
-.cyber-grid {
-  background-image:
-    linear-gradient(to right, rgba(204, 255, 0, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(204, 255, 0, 0.1) 1px, transparent 1px);
-  background-size: 28px 28px;
+/* Corporate trama dot-grid overlay */
+.trama-light {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.28) 1.5px, transparent 2px);
+  background-size: 26px 26px;
 }
 
-.retail-dots {
-  background-image: radial-gradient(rgba(13, 13, 17, 0.16) 1.5px, transparent 1.5px);
-  background-size: 14px 14px;
+.trama-dark {
+  background-image: radial-gradient(circle, rgba(199, 51, 70, 0.14) 1.5px, transparent 2px);
+  background-size: 26px 26px;
 }
 
-/* Brutalist hard offset shadows */
-.brutal-shadow {
-  box-shadow: 4px 4px 0px #0b0b0f;
+/* Corporate refined elevations */
+.shadow-corporate {
+  box-shadow: 0 12px 28px rgba(15, 15, 15, 0.08), 0 2px 6px rgba(15, 15, 15, 0.04);
 }
 
-.brutal-shadow-lime {
-  box-shadow: 4px 4px 0px #ccff00;
+.shadow-brand {
+  box-shadow: 0 14px 32px rgba(199, 51, 70, 0.24);
 }
 
-.brutal-shadow-pink {
-  box-shadow: 4px 4px 0px #ff2e7e;
-}
-
-/* Fluid lava blob motion */
-@keyframes lavaFloatA {
+/* Organic morphing lava lamp keyframes */
+@keyframes lavaRiseOne {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg);
+    border-radius: 44% 56% 68% 32% / 48% 38% 62% 52%;
   }
-  50% {
-    transform: translate3d(24px, -28px, 0) scale(1.08) rotate(12deg);
+  33% {
+    transform: translate3d(14%, -18%, 0) scale(1.14, 0.92) rotate(35deg);
+    border-radius: 62% 38% 42% 58% / 36% 64% 36% 64%;
+  }
+  66% {
+    transform: translate3d(-10%, -8%, 0) scale(0.92, 1.12) rotate(-25deg);
+    border-radius: 38% 62% 56% 44% / 58% 42% 58% 42%;
   }
 }
 
-@keyframes lavaFloatB {
+@keyframes lavaRiseTwo {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg);
+    border-radius: 58% 42% 36% 64% / 44% 60% 40% 56%;
   }
-  50% {
-    transform: translate3d(-26px, 22px, 0) scale(0.94) rotate(-14deg);
+  40% {
+    transform: translate3d(-16%, 15%, 0) scale(1.12, 0.94) rotate(-40deg);
+    border-radius: 34% 66% 60% 40% / 62% 36% 64% 38%;
+  }
+  75% {
+    transform: translate3d(12%, 22%, 0) scale(0.9, 1.14) rotate(22deg);
+    border-radius: 52% 48% 38% 62% / 40% 54% 46% 60%;
   }
 }
 
-@keyframes spinSlow {
-  from {
-    transform: rotate(0deg);
+@keyframes lavaDriftThree {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+    border-radius: 50% 50% 42% 58% / 60% 38% 62% 40%;
   }
-  to {
-    transform: rotate(360deg);
+  50% {
+    transform: translate3d(18%, 14%, 0) scale(1.18, 0.9);
+    border-radius: 36% 64% 58% 42% / 44% 64% 36% 56%;
+  }
+}
+
+@keyframes lavaFloatFour {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(0.95);
+    border-radius: 62% 38% 52% 48% / 42% 56% 44% 58%;
+  }
+  50% {
+    transform: translate3d(-14%, -16%, 0) scale(1.12);
+    border-radius: 40% 60% 38% 62% / 60% 40% 60% 40%;
   }
 }
 
@@ -95,7 +131,7 @@
 @keyframes kineticUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
@@ -106,39 +142,43 @@
 @keyframes waveBounce {
   0%,
   100% {
-    transform: scaleY(0.45);
+    transform: scaleY(0.42);
   }
   50% {
     transform: scaleY(1);
   }
 }
 
-.animate-lava-a {
-  animation: lavaFloatA 9s ease-in-out infinite;
+.animate-lava-1 {
+  animation: lavaRiseOne 11s ease-in-out infinite;
 }
 
-.animate-lava-b {
-  animation: lavaFloatB 11s ease-in-out infinite;
+.animate-lava-2 {
+  animation: lavaRiseTwo 14s ease-in-out infinite;
 }
 
-.animate-spin-slow {
-  animation: spinSlow 28s linear infinite;
+.animate-lava-3 {
+  animation: lavaDriftThree 9.5s ease-in-out infinite;
+}
+
+.animate-lava-4 {
+  animation: lavaFloatFour 12.5s ease-in-out infinite;
 }
 
 .animate-kinetic-1 {
-  animation: kineticUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: kineticUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-kinetic-2 {
-  animation: kineticUp 480ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  animation: kineticUp 480ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
 }
 
 .animate-kinetic-3 {
-  animation: kineticUp 520ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+  animation: kineticUp 520ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
 }
 
 .animate-kinetic-4 {
-  animation: kineticUp 560ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+  animation: kineticUp 560ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
 }
 
 .animate-wave {
@@ -156,9 +196,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-lava-a,
-  .animate-lava-b,
-  .animate-spin-slow,
+  .animate-lava-1,
+  .animate-lava-2,
+  .animate-lava-3,
+  .animate-lava-4,
   .animate-kinetic-1,
   .animate-kinetic-2,
   .animate-kinetic-3,
