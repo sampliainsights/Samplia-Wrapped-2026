@@ -61,7 +61,7 @@ export const SLIDES: SlideMeta[] = [
     id: 7,
     slug: 'velocidad-rachas',
     kicker: '04 · Actividad en la app',
-    title: 'Tu rutina en la app',
+    title: 'La rutina dentro de la app de Samplia',
     surface: 'dark',
     isLightBg: false,
     ambientClass:
@@ -91,21 +91,10 @@ export const SLIDES: SlideMeta[] = [
     durationMs: 7500,
   },
   {
-    id: 9,
-    slug: 'categorias',
-    kicker: '07 · Categorías',
-    title: 'Lo que más elegiste',
-    surface: 'cream',
-    isLightBg: true,
-    ambientClass:
-      'bg-[radial-gradient(circle_at_50%_40%,rgba(203,74,95,0.28),transparent_60%)]',
-    durationMs: 7500,
-  },
-  {
     id: 10,
     slug: 'canal-digital',
-    kicker: '08 · Canal Digital',
-    title: 'Top Campañas Digital',
+    kicker: '07 · Campañas Digitales',
+    title: 'Del ticket al premio',
     surface: 'dark',
     isLightBg: false,
     ambientClass:
@@ -113,31 +102,9 @@ export const SLIDES: SlideMeta[] = [
     durationMs: 7500,
   },
   {
-    id: 11,
-    slug: 'canal-maquinas',
-    kicker: '09 · Canal Máquinas',
-    title: 'Top Campañas Máquinas',
-    surface: 'red',
-    isLightBg: false,
-    ambientClass:
-      'bg-[radial-gradient(circle_at_50%_35%,rgba(199,51,70,0.48),transparent_60%)]',
-    durationMs: 7500,
-  },
-  {
-    id: 12,
-    slug: 'canal-tiendas',
-    kicker: '10 · Canal Tiendas',
-    title: 'Top Campañas Tiendas',
-    surface: 'white',
-    isLightBg: true,
-    ambientClass:
-      'bg-[radial-gradient(circle_at_50%_40%,rgba(241,216,222,0.34),transparent_60%)]',
-    durationMs: 7500,
-  },
-  {
     id: 13,
     slug: 'encuestas',
-    kicker: '11 · Tu opinión',
+    kicker: '08 · Tu opinión',
     title: 'La voz de la comunidad',
     surface: 'pink',
     isLightBg: true,
@@ -148,7 +115,7 @@ export const SLIDES: SlideMeta[] = [
   {
     id: 14,
     slug: 'outro',
-    kicker: '12 · Cierre 2026',
+    kicker: '09 · Cierre 2026',
     title: '¡Gracias por probar 2026!',
     surface: 'red',
     isLightBg: false,
@@ -211,9 +178,9 @@ export const CATEGORY_BENTO = [
 ];
 
 export const DIGITAL_CAMPAIGNS = [
-  { rank: '01', brand: "L'Oréal Paris", product: 'Revitalift Laser Serum', units: '148.200' },
-  { rank: '02', brand: 'Nespresso', product: 'Vertuo Pop Edición Limitada', units: '124.500' },
-  { rank: '03', brand: 'Garnier', product: 'Vitamin C Glow Booster', units: '109.800' },
+  { rank: '01', brand: 'Vanish', detail: 'aceleratulavado.es' },
+  { rank: '02', brand: 'Finish & Swisell glass', detail: '' },
+  { rank: '03', brand: 'Wipp Express', detail: 'promo ruleta' },
 ];
 
 export const MACHINE_CAMPAIGNS = [
@@ -229,4 +196,4 @@ export const STORE_CAMPAIGNS = [
 ];
 
 export const SHARE_SUMMARY_TEXT =
-  'Samplia Wrapped 2026: 1.428.500 tryers, 2.416.369 muestras entregadas (+22,4% comunidad) y 1.920.450 opiniones reales. Turning tryers into buyers. #SampliaWrapped2026';
+  'Samplia Wrapped 2026: 1.428.500 tryers, 2.416.369 escaneos QR y 814.899 encuestas completadas. Turning tryers into buyers. #SampliaWrapped2026';

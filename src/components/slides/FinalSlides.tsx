@@ -1,10 +1,8 @@
 import { useState } from 'react';
-import { Check, Copy, Cpu, MessageSquareHeart, RotateCcw, ShoppingBag, Smartphone } from 'lucide-react';
+import { Check, Copy, MessageSquareHeart, Receipt, RotateCcw } from 'lucide-react';
 import {
   DIGITAL_CAMPAIGNS,
-  MACHINE_CAMPAIGNS,
   SHARE_SUMMARY_TEXT,
-  STORE_CAMPAIGNS,
 } from '../../data/wrappedData';
 import { formatEsNumber, useCountUp } from '../../hooks/useCountUp';
 import { LavaLampBackground } from '../LavaLampBackground';
@@ -15,211 +13,124 @@ interface OutroProps {
 
 const WAVEFORM_BARS = [38, 62, 48, 84, 96, 65, 52, 88, 100, 74, 58, 92, 68, 44, 78, 86];
 
-export function SlideChannelDigital() {
-  const total = useCountUp(1290400, true, 1100);
+const BARCODE_BARS = [
+  { x: 0, w: 4 }, { x: 7, w: 2 }, { x: 12, w: 5 }, { x: 20, w: 2 }, { x: 25, w: 3 },
+  { x: 31, w: 2 }, { x: 36, w: 6 }, { x: 45, w: 2 }, { x: 50, w: 4 }, { x: 57, w: 2 },
+  { x: 63, w: 3 }, { x: 69, w: 5 }, { x: 77, w: 2 }, { x: 82, w: 2 }, { x: 87, w: 4 },
+  { x: 94, w: 3 }, { x: 100, w: 6 }, { x: 109, w: 2 }, { x: 114, w: 3 }, { x: 120, w: 2 },
+  { x: 125, w: 5 }, { x: 133, w: 2 }, { x: 138, w: 4 }, { x: 145, w: 2 }, { x: 150, w: 3 },
+  { x: 156, w: 5 }, { x: 164, w: 2 }, { x: 169, w: 4 }, { x: 176, w: 2 }, { x: 181, w: 5 },
+  { x: 189, w: 2 }, { x: 194, w: 3 }, { x: 200, w: 4 },
+];
 
+export function SlideChannelDigital() {
   return (
     <div className="relative h-full w-full bg-[#0a0a0a] text-white flex flex-col justify-between p-5 pt-20 pb-6 overflow-hidden">
       <LavaLampBackground surface="dark" showTrama />
 
       <div className="relative z-10 animate-kinetic-1">
         <div className="inline-flex items-center gap-2 text-[#f1d8de] font-display text-[11px] font-bold uppercase tracking-[0.22em]">
-          <Smartphone className="w-3.5 h-3.5" />
-          <span>08 · Canal Digital</span>
+          <Receipt className="w-3.5 h-3.5" />
+          <span>07 · Campañas Digitales</span>
         </div>
         <h2 className="font-display text-[clamp(1.85rem,6.5vw,2.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] mt-2">
-          Directo a tu móvil y <em className="font-light italic text-[#f1d8de]">buzón</em>
+          Del ticket al <em className="font-light italic text-[#f1d8de]">premio</em>
         </h2>
       </div>
 
-      {/* Digital channel metric box */}
-      <div className="relative z-10 my-auto space-y-3 animate-kinetic-2">
-        <div className="bg-white/10 backdrop-blur-md border border-white/18 rounded-[22px] p-4 shadow-corporate">
-          <div className="flex items-center justify-between border-b border-white/12 pb-2 mb-2">
-            <span className="font-display text-[10px] font-bold tracking-[0.16em] text-[#f1d8de] uppercase">
-              Muestras digitales · 2026
+      {/* Purchase Ticket / Receipt Card with Barcode */}
+      <div className="relative z-10 my-auto animate-kinetic-2">
+        <div className="bg-[#faf8f5] text-[#0a0a0a] rounded-t-[20px] shadow-corporate overflow-hidden border-x border-t border-white">
+          {/* Top receipt meta header */}
+          <div className="bg-[#f1d8de]/55 px-4 py-2.5 border-b border-dashed border-[#c73346]/35 flex items-center justify-between">
+            <span className="font-ui text-[10px] font-bold tracking-[0.18em] text-[#7a1f2a] uppercase">
+              TICKET DIGITAL · SAMPLIA
             </span>
-            <span className="font-ui text-[10px] font-semibold text-[#dc97ad]">33,6% DEL TOTAL</span>
+            <span className="font-ui text-[10px] font-semibold tracking-wider text-[#c73346] tabular-nums">
+              TOP 03 · 2026
+            </span>
           </div>
-          <p className="font-display text-3xl sm:text-4xl font-black tabular-nums tracking-[-0.03em] text-white">
-            {formatEsNumber(total)}
-          </p>
-        </div>
 
-        {/* Top 3 Digital campaigns */}
-        <div className="space-y-2">
-          <p className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#dc97ad]">
-            Top campañas Digital
-          </p>
-          {DIGITAL_CAMPAIGNS.map((camp) => (
-            <div
-              key={camp.rank}
-              className="bg-white/8 backdrop-blur-md border border-white/14 rounded-[18px] px-4 py-2.5 flex items-center justify-between gap-2"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="font-display text-xs font-extrabold text-[#c73346] bg-[#f1d8de] px-2 py-0.5 rounded-full tabular-nums shrink-0">
-                  {camp.rank}
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-bold truncate">{camp.brand}</p>
-                  <p className="text-[11px] text-white/70 truncate">{camp.product}</p>
-                </div>
-              </div>
-              <span className="font-ui text-xs font-bold tabular-nums text-[#f1d8de] shrink-0">
-                {camp.units}
-              </span>
+          {/* Receipt items */}
+          <div className="px-4 py-3.5 space-y-2.5">
+            <div className="flex items-center justify-between font-ui text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666] pb-1.5 border-b border-dashed border-[#cccccc]">
+              <span>Campaña</span>
+              <span>Promoción</span>
             </div>
-          ))}
-        </div>
-      </div>
 
-      <p className="relative z-10 font-ui text-[11px] text-white/65 text-center animate-kinetic-3">
-        Envíos personalizados + códigos canjeables online
-      </p>
-    </div>
-  );
-}
-
-export function SlideChannelMachines() {
-  const total = useCountUp(1742310, true, 1100);
-
-  return (
-    <div className="relative h-full w-full bg-[#c73346] text-white flex flex-col justify-between p-5 pt-20 pb-6 overflow-hidden">
-      <LavaLampBackground surface="red" showTrama />
-
-      <div className="relative z-10 animate-kinetic-1">
-        <div className="inline-flex items-center gap-2 text-[#f1d8de] font-display text-[11px] font-bold uppercase tracking-[0.22em]">
-          <Cpu className="w-3.5 h-3.5" />
-          <span>09 · Canal Máquinas</span>
-        </div>
-        <h2 className="font-display text-[clamp(1.85rem,6.5vw,2.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] mt-2">
-          Nuestras máquinas <em className="font-light italic text-[#f1d8de]">24/7</em>
-        </h2>
-      </div>
-
-      <div className="relative z-10 my-auto space-y-3 animate-kinetic-2">
-        <div className="bg-[#0a0a0a]/85 backdrop-blur-md text-white rounded-[22px] p-4 shadow-corporate">
-          <div className="flex items-center justify-between text-[10px] font-display font-bold tracking-[0.16em] text-[#f1d8de] uppercase mb-1">
-            <span>Dispensadas en Metro y C.C.</span>
-            <span>45,3% DEL TOTAL</span>
-          </div>
-          <p className="font-display text-3xl sm:text-4xl font-black tabular-nums tracking-[-0.03em]">
-            {formatEsNumber(total)}
-          </p>
-        </div>
-
-        {/* Smart vending slot cards */}
-        <div className="space-y-2">
-          <p className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#f1d8de]">
-            Top campañas Máquinas
-          </p>
-          {MACHINE_CAMPAIGNS.map((camp) => (
-            <div
-              key={camp.rank}
-              className="bg-white/94 backdrop-blur-md text-[#0a0a0a] rounded-[18px] px-4 py-2.5 flex items-center justify-between gap-2 shadow-corporate"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="font-display text-xs font-extrabold bg-[#f1d8de] text-[#c73346] px-2 py-0.5 rounded-full tabular-nums shrink-0">
-                  {camp.rank}
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-extrabold truncate">{camp.brand}</p>
-                  <p className="text-[11px] text-[#5a5a5a] truncate">{camp.product}</p>
+            {DIGITAL_CAMPAIGNS.map((camp) => (
+              <div
+                key={camp.rank}
+                className="flex items-center justify-between gap-3 py-1.5 border-b border-dashed border-[#e2ded8] last:border-b-0"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="font-ui text-[11px] font-bold bg-[#c73346] text-white px-2 py-0.5 rounded-full tabular-nums shrink-0">
+                    {camp.rank}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-extrabold text-[#0a0a0a] leading-tight">
+                      {camp.brand}
+                    </p>
+                    {camp.detail && (
+                      <p className="font-ui text-[11px] font-medium text-[#5a5a5a] mt-0.5 truncate">
+                        {camp.detail}
+                      </p>
+                    )}
+                  </div>
                 </div>
-              </div>
-              <span className="font-ui text-xs font-bold tabular-nums text-[#c73346] shrink-0">
-                {camp.units}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <p className="relative z-10 font-ui text-[11px] text-white/85 text-center animate-kinetic-3">
-        El canal rey en recogida instantánea con QR
-      </p>
-    </div>
-  );
-}
-
-export function SlideChannelStores() {
-  const total = useCountUp(810200, true, 1100);
-
-  return (
-    <div className="relative h-full w-full bg-white text-[#0a0a0a] flex flex-col justify-between p-5 pt-20 pb-6 overflow-hidden">
-      <LavaLampBackground surface="white" showTrama />
-
-      <div className="relative z-10 animate-kinetic-1">
-        <div className="inline-flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.22em] text-[#c73346]">
-          <ShoppingBag className="w-3.5 h-3.5" />
-          <span>10 · Canal Tiendas</span>
-        </div>
-        <h2 className="font-display text-[clamp(1.85rem,6.5vw,2.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] mt-2">
-          Del lineal directo a tu <em className="font-light italic text-[#c73346]">cesta</em>
-        </h2>
-      </div>
-
-      {/* Retail perforated receipt ticket */}
-      <div className="relative z-10 my-auto bg-[#f7f4ef]/95 backdrop-blur-md border border-[#e6e6e6] rounded-[24px] p-4 shadow-corporate space-y-3 animate-kinetic-2">
-        <div className="flex items-end justify-between border-b border-dashed border-[#cccccc] pb-3">
-          <div>
-            <p className="font-display text-[10px] uppercase tracking-[0.16em] font-bold text-[#c73346]">
-              Canjes en supermercados
-            </p>
-            <p className="font-display text-3xl font-black tabular-nums tracking-tight mt-0.5">
-              {formatEsNumber(total)}
-            </p>
-          </div>
-          <span className="font-ui text-xs font-bold bg-[#c73346] text-white px-2.5 py-1 rounded-full tabular-nums">
-            21,1%
-          </span>
-        </div>
-
-        <div className="space-y-2">
-          {STORE_CAMPAIGNS.map((camp) => (
-            <div
-              key={camp.rank}
-              className="flex items-center justify-between gap-2 text-xs py-1 border-b border-[#e6e6e6] last:border-b-0"
-            >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="font-ui font-bold text-[#c73346] tabular-nums">
-                  #{camp.rank}
+                <span className="font-ui text-[10px] font-bold uppercase tracking-wider text-[#c73346] shrink-0">
+                  #TOP{Number(camp.rank)}
                 </span>
-                <div className="min-w-0">
-                  <p className="font-bold truncate">{camp.brand}</p>
-                  <p className="text-[11px] text-[#5a5a5a] truncate">{camp.product}</p>
-                </div>
               </div>
-              <span className="font-ui font-bold tabular-nums shrink-0">{camp.units}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Crisp SVG retail barcode */}
-        <div className="pt-2 border-t border-dashed border-[#cccccc] flex items-center justify-between">
-          <svg viewBox="0 0 180 28" className="h-6 w-36 text-[#0a0a0a]" aria-hidden="true">
-            {[
-              0, 6, 10, 18, 22, 30, 36, 40, 48, 52, 60, 66, 72, 78, 86, 92, 98, 106, 112, 118,
-              126, 134, 140, 148, 154, 162, 168, 174,
-            ].map((x, i) => (
-              <rect key={x} x={x} y="0" width={i % 3 === 0 ? 4 : 2} height="28" fill="currentColor" />
             ))}
-          </svg>
-          <span className="font-ui text-[10px] font-semibold text-[#5a5a5a] tabular-nums">
-            RETAIL · 2026
-          </span>
+          </div>
+
+          {/* Perforated receipt divider & crisp SVG barcode */}
+          <div className="px-4 pt-3 pb-3.5 border-t border-dashed border-[#bfbfbf] bg-white/75 flex flex-col items-center gap-1.5">
+            <svg
+              viewBox="0 0 204 38"
+              className="w-full max-w-[230px] h-9 text-[#0a0a0a]"
+              aria-hidden="true"
+            >
+              {BARCODE_BARS.map((bar) => (
+                <rect
+                  key={bar.x}
+                  x={bar.x}
+                  y="0"
+                  width={bar.w}
+                  height="38"
+                  fill="currentColor"
+                />
+              ))}
+            </svg>
+            <div className="w-full max-w-[230px] flex items-center justify-between font-ui text-[10px] font-semibold tracking-[0.22em] text-[#5a5a5a] tabular-nums">
+              <span>8 412026</span>
+              <span>070326</span>
+            </div>
+          </div>
         </div>
+
+        {/* Serrated thermal receipt bottom edge */}
+        <svg
+          viewBox="0 0 360 12"
+          preserveAspectRatio="none"
+          className="w-full h-3 text-[#faf8f5] block"
+          aria-hidden="true"
+        >
+          <polygon
+            fill="currentColor"
+            points="0,0 10,12 20,0 30,12 40,0 50,12 60,0 70,12 80,0 90,12 100,0 110,12 120,0 130,12 140,0 150,12 160,0 170,12 180,0 190,12 200,0 210,12 220,0 230,12 240,0 250,12 260,0 270,12 280,0 290,12 300,0 310,12 320,0 330,12 340,0 350,12 360,0"
+          />
+        </svg>
       </div>
 
-      <p className="relative z-10 font-ui text-[11px] font-medium text-center text-[#5a5a5a] animate-kinetic-3">
-        +1.200 puntos de venta asociados en toda España
-      </p>
+      <div className="relative z-10 h-2" aria-hidden="true" />
     </div>
   );
 }
 
 export function SlideSurveys() {
-  const surveys = useCountUp(1920450, true, 1200);
+  const surveys = useCountUp(814899, true, 1200);
 
   return (
     <div className="relative h-full w-full bg-[#f1d8de] text-[#0a0a0a] flex flex-col justify-between p-5 pt-20 pb-6 overflow-hidden">
@@ -228,7 +139,7 @@ export function SlideSurveys() {
       <div className="relative z-10 animate-kinetic-1">
         <div className="inline-flex items-center gap-2 text-[#c73346] font-display text-[11px] font-bold uppercase tracking-[0.22em]">
           <MessageSquareHeart className="w-3.5 h-3.5" />
-          <span>11 · Tu opinión cuenta</span>
+          <span>08 · Tu opinión cuenta</span>
         </div>
         <h2 className="font-display text-[clamp(1.85rem,6.5vw,2.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] mt-2">
           La voz que guía a las <em className="font-light italic text-[#7a1f2a]">marcas</em>
@@ -242,7 +153,7 @@ export function SlideSurveys() {
             {formatEsNumber(surveys)}
           </p>
           <p className="text-sm text-[#0a0a0a]/80 font-medium mt-1.5">
-            encuestas y valoraciones reales completadas
+            Encuestas completadas
           </p>
         </div>
 
@@ -278,18 +189,18 @@ export function SlideSurveys() {
 
       {/* Insight cards */}
       <div className="relative z-10 grid grid-cols-2 gap-3 animate-kinetic-3">
-        <div className="bg-white/92 backdrop-blur-md text-[#0a0a0a] border border-white rounded-[20px] p-4 shadow-corporate">
-          <span className="font-display text-[10px] uppercase tracking-[0.16em] font-bold text-[#c73346]">
-            Nota media
+        <div className="bg-white/92 backdrop-blur-md text-[#0a0a0a] border border-white rounded-[20px] p-4 shadow-corporate flex flex-col justify-between">
+          <span className="font-display text-[10px] uppercase tracking-[0.14em] font-bold text-[#c73346]">
+            Encuestas diarias
           </span>
-          <p className="font-display text-2xl font-black tabular-nums mt-1">4,7 / 5</p>
+          <p className="font-display text-2xl font-black tabular-nums mt-1.5">2.233</p>
         </div>
 
-        <div className="bg-white/92 backdrop-blur-md text-[#0a0a0a] border border-white rounded-[20px] p-4 shadow-corporate">
-          <span className="font-display text-[10px] uppercase tracking-[0.16em] font-bold text-[#c73346]">
-            Recompra
+        <div className="bg-white/92 backdrop-blur-md text-[#0a0a0a] border border-white rounded-[20px] p-4 shadow-corporate flex flex-col justify-between">
+          <span className="font-display text-[10px] uppercase tracking-[0.14em] font-bold text-[#c73346]">
+            Categorías de productos
           </span>
-          <p className="font-display text-2xl font-black tabular-nums mt-1">68%</p>
+          <p className="font-display text-2xl font-black tabular-nums mt-1.5">30</p>
         </div>
       </div>
     </div>
@@ -314,19 +225,9 @@ export function SlideOutro({ onRestart }: OutroProps) {
     <div className="relative h-full w-full bg-[#c73346] text-white flex flex-col justify-between p-5 pt-20 pb-6 overflow-hidden">
       <LavaLampBackground surface="red" showTrama />
 
-      {/* Corporate corner brackets (esquineros) */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-20 left-4 w-8 h-8 border-t-2 border-l-2 border-white/40 z-10"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-20 right-4 w-8 h-8 border-b-2 border-r-2 border-white/40 z-10"
-      />
-
       <div className="relative z-10 animate-kinetic-1">
         <p className="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-[#f1d8de]">
-          12 · Cierre 2026
+          09 · Cierre 2026
         </p>
       </div>
 
@@ -340,18 +241,30 @@ export function SlideOutro({ onRestart }: OutroProps) {
         </p>
 
         {/* Summary strip */}
-        <div className="bg-white/95 backdrop-blur-md text-[#0a0a0a] rounded-[24px] p-4 shadow-corporate grid grid-cols-3 gap-2 text-center animate-kinetic-3">
-          <div>
-            <p className="font-display text-xl font-black tabular-nums text-[#c73346]">2,42M</p>
-            <p className="font-ui text-[10px] uppercase tracking-wider text-[#5a5a5a]">Muestras</p>
+        <div className="bg-white/95 backdrop-blur-md text-[#0a0a0a] rounded-[24px] px-2.5 py-4 shadow-corporate grid grid-cols-3 text-center animate-kinetic-3">
+          <div className="px-1">
+            <p className="font-display text-[clamp(0.95rem,4.3vw,1.15rem)] font-black tabular-nums whitespace-nowrap text-[#c73346]">
+              2.416.369
+            </p>
+            <p className="font-ui text-[10px] uppercase tracking-wider text-[#5a5a5a] mt-0.5">
+              Escaneos QR
+            </p>
           </div>
-          <div className="border-x border-[#e6e6e6]">
-            <p className="font-display text-xl font-black tabular-nums text-[#0a0a0a]">1,42M</p>
-            <p className="font-ui text-[10px] uppercase tracking-wider text-[#5a5a5a]">Tryers</p>
+          <div className="px-1 border-x border-[#e6e6e6]">
+            <p className="font-display text-[clamp(0.95rem,4.3vw,1.15rem)] font-black tabular-nums whitespace-nowrap text-[#0a0a0a]">
+              1.428.500
+            </p>
+            <p className="font-ui text-[10px] uppercase tracking-wider text-[#5a5a5a] mt-0.5">
+              Tryers
+            </p>
           </div>
-          <div>
-            <p className="font-display text-xl font-black tabular-nums text-[#c73346]">1,92M</p>
-            <p className="font-ui text-[10px] uppercase tracking-wider text-[#5a5a5a]">Opiniones</p>
+          <div className="px-1">
+            <p className="font-display text-[clamp(0.95rem,4.3vw,1.15rem)] font-black tabular-nums whitespace-nowrap text-[#c73346]">
+              814.899
+            </p>
+            <p className="font-ui text-[10px] uppercase tracking-wider text-[#5a5a5a] mt-0.5">
+              Encuestas
+            </p>
           </div>
         </div>
       </div>

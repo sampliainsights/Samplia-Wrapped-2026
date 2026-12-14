@@ -9,14 +9,11 @@ import {
   SlideUserAverage,
 } from './components/slides/InitialSlides';
 import {
-  SlideCategories,
   SlideLoyalty,
   SlideSpeedStreaks,
 } from './components/slides/MidDeckSlides';
 import {
   SlideChannelDigital,
-  SlideChannelMachines,
-  SlideChannelStores,
   SlideOutro,
   SlideSurveys,
 } from './components/slides/FinalSlides';
@@ -123,14 +120,8 @@ export default function App() {
         return <SlideSpeedStreaks />;
       case 'fidelidad':
         return <SlideLoyalty />;
-      case 'categorias':
-        return <SlideCategories />;
       case 'canal-digital':
         return <SlideChannelDigital />;
-      case 'canal-maquinas':
-        return <SlideChannelMachines />;
-      case 'canal-tiendas':
-        return <SlideChannelStores />;
       case 'encuestas':
         return <SlideSurveys />;
       case 'outro':

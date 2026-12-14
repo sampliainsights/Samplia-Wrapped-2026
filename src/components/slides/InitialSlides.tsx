@@ -52,6 +52,7 @@ export function SlideIntro({ onNext }: SlideProps) {
 
 export function SlideCommunity() {
   const count = useCountUp(1428500, true, 1200);
+  const monthlyActive = useCountUp(383125, true, 1200);
 
   return (
     <div className="relative h-full w-full bg-white text-[#0a0a0a] flex flex-col justify-between p-5 pt-20 pb-6 overflow-hidden">
@@ -66,21 +67,23 @@ export function SlideCommunity() {
         </h2>
       </div>
 
-      {/* Hero counter card */}
+      {/* Hero counter cards */}
       <div className="relative z-10 my-auto space-y-3 animate-kinetic-2">
-        <div className="inline-flex items-center gap-2 bg-[#f1d8de] text-[#7a1f2a] px-3.5 py-1.5 rounded-full">
-          <TrendingUp className="w-4 h-4 text-[#c73346]" />
-          <span className="font-ui text-xs font-semibold tabular-nums">
-            +22,4% crecimiento interanual vs 2025
-          </span>
-        </div>
-
         <div className="bg-[#c73346] text-white rounded-[24px] p-5 shadow-brand">
           <p className="font-display text-[11px] font-bold uppercase text-[#f1d8de] tracking-[0.18em]">
             Total tryers registrados
           </p>
-          <p className="font-display text-[clamp(2.5rem,10vw,3.4rem)] font-black tabular-nums leading-[0.9] tracking-[-0.04em] mt-2.5">
+          <p className="font-display text-[clamp(2.45rem,10vw,3.3rem)] font-black tabular-nums leading-[0.9] tracking-[-0.04em] mt-2">
             {formatEsNumber(count)}
+          </p>
+        </div>
+
+        <div className="bg-[#f1d8de]/90 backdrop-blur-md text-[#0a0a0a] border border-[#dc97ad]/45 rounded-[22px] p-4 shadow-corporate">
+          <p className="font-display text-[11px] font-bold uppercase text-[#7a1f2a] tracking-[0.16em]">
+            Usuarios activos cada mes
+          </p>
+          <p className="font-display text-[clamp(1.95rem,8vw,2.6rem)] font-black tabular-nums leading-[0.95] tracking-[-0.03em] text-[#c73346] mt-1.5">
+            {formatEsNumber(monthlyActive)}
           </p>
         </div>
       </div>

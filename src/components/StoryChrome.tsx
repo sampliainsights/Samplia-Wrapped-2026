@@ -39,7 +39,7 @@ export function StoryChrome({
       >
         {/* Segmented story progress bar */}
         <div
-          className="grid grid-cols-13 gap-1"
+          className="grid grid-cols-10 gap-1"
           role="tablist"
           aria-label="Progreso de Samplia Wrapped 2026"
         >

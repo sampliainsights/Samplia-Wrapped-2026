@@ -1,6 +1,5 @@
 import { Eye, Smartphone } from 'lucide-react';
 import {
-  CATEGORY_BENTO,
   LOYALTY_TIERS,
 } from '../../data/wrappedData';
 import { useCountUp } from '../../hooks/useCountUp';
@@ -19,7 +18,7 @@ export function SlideSpeedStreaks() {
           04 · Actividad en la app
         </p>
         <h2 className="font-display text-[clamp(1.85rem,6.5vw,2.4rem)] font-extrabold leading-[1.04] tracking-[-0.02em] mt-2">
-          Tu rutina dentro de <em className="font-light italic text-[#f1d8de]">Samplia</em>
+          La rutina dentro de la app de <em className="font-light italic text-[#f1d8de]">Samplia</em>
         </h2>
       </div>
 
@@ -56,9 +55,7 @@ export function SlideSpeedStreaks() {
         </div>
       </div>
 
-      <p className="relative z-10 text-xs text-white/80 bg-white/8 backdrop-blur-md border border-white/15 rounded-[16px] px-4 py-3 animate-kinetic-3">
-        Cada usuario abre la app hasta <strong className="text-[#f1d8de]">5 veces</strong> a la semana y en promedio ve <strong className="text-[#f1d8de]">7 campañas</strong>.
-      </p>
+      <div className="relative z-10 h-2" aria-hidden="true" />
     </div>
   );
 }
@@ -66,7 +63,7 @@ export function SlideSpeedStreaks() {
 export function SlideLoyalty() {
   return (
     <div className="relative h-full w-full bg-[#f1d8de] text-[#0a0a0a] flex flex-col justify-between p-5 pt-20 pb-6 overflow-hidden">
-      <LavaLampBackground surface="pink" showTrama />
+      <LavaLampBackground surface="pink" showTrama intensity="dynamic" />
 
       <div className="relative z-10 animate-kinetic-1">
         <p className="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-[#c73346]">
@@ -78,7 +75,7 @@ export function SlideLoyalty() {
       </div>
 
       {/* Loyalty breakdown card */}
-      <div className="relative z-10 my-auto bg-white/92 backdrop-blur-md text-[#0a0a0a] border border-white rounded-[24px] p-4 shadow-corporate space-y-3.5 animate-kinetic-2">
+      <div className="relative z-10 my-auto bg-white/82 backdrop-blur-md text-[#0a0a0a] border border-white/85 rounded-[24px] p-4 shadow-corporate space-y-3.5 animate-kinetic-2">
         <div className="flex items-center justify-between border-b border-[#e6e6e6] pb-2.5">
           <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#5a5a5a]">
             Frecuencia anual
@@ -113,48 +110,6 @@ export function SlideLoyalty() {
       <div className="relative z-10 bg-[#c73346] text-white rounded-[20px] px-4 py-3.5 flex items-center justify-between shadow-brand animate-kinetic-3">
         <span className="text-xs font-semibold">Repiten 2 o más veces al año</span>
         <span className="font-display text-2xl font-black tabular-nums">82%</span>
-      </div>
-    </div>
-  );
-}
-
-export function SlideCategories() {
-  return (
-    <div className="relative h-full w-full bg-[#f7f4ef] text-[#0a0a0a] flex flex-col justify-between p-5 pt-20 pb-6 overflow-hidden">
-      <LavaLampBackground surface="cream" showTrama />
-
-      <div className="relative z-10 animate-kinetic-1">
-        <p className="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-[#c73346]">
-          07 · Categorías favoritas
-        </p>
-        <h2 className="font-display text-[clamp(1.85rem,6.5vw,2.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em] mt-2">
-          Lo que más <em className="font-light italic text-[#c73346]">elegiste</em> probar
-        </h2>
-      </div>
-
-      {/* Category Bento Grid */}
-      <div className="relative z-10 my-auto grid grid-cols-2 gap-2.5 animate-kinetic-2">
-        {CATEGORY_BENTO.map((cat) => (
-          <div
-            key={cat.name}
-            className={`${cat.span} ${cat.bg} border rounded-[22px] p-4 shadow-corporate flex flex-col justify-between min-h-[106px]`}
-          >
-            <div className="flex items-start justify-between gap-2">
-              <span className="font-semibold text-xs sm:text-sm leading-snug">{cat.name}</span>
-              <span className={`font-ui text-sm font-bold tabular-nums ${cat.accent}`}>
-                {cat.pct}
-              </span>
-            </div>
-            <p className="font-display text-2xl font-black tabular-nums tracking-tight mt-3 leading-none">
-              {cat.total}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <div className="relative z-10 flex items-center justify-between border-t border-[#e6e6e6] pt-3 text-xs animate-kinetic-3">
-        <span className="font-medium text-[#5a5a5a]">Total muestras por categoría</span>
-        <span className="font-ui font-bold tabular-nums text-[#0a0a0a]">3.842.910 uds.</span>
       </div>
     </div>
   );
