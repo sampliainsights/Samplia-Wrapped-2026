@@ -125,7 +125,7 @@ export function SlideStadium() {
         className="absolute inset-0 bg-[linear-gradient(145deg,#c73346_0%,#7a1f2a_48%,#0a0a0a_100%)]"
       />
       <img
-        src="/src/assets/images/stadium_crowd_aerial_1796993362560.jpg"
+        src={`${import.meta.env.BASE_URL}src/assets/images/stadium_crowd_aerial_1796993362560.jpg`}
         alt="Gradas llenas en estadio de fútbol iluminado"
         referrerPolicy="no-referrer"
         className="absolute inset-0 h-full w-full object-cover grayscale contrast-125 opacity-55"
@@ -356,28 +356,28 @@ const TOP_SUCCESSES = [
   {
     rank: '01',
     brand: 'Fairy',
-    image: '/assets/aistudio/Gemini_Generated_Gif_b9y7ykb9y7ykb9y7_11ff4e3d.gif',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Gif_b9y7ykb9y7ykb9y7_11ff4e3d.gif`,
     alt: 'Fairy Poder 3 en 1',
     frameBg: 'bg-[#f4f4f4]',
   },
   {
     rank: '02',
     brand: 'Navidul',
-    image: '/assets/aistudio/Gemini_Generated_Gif_yioop2yioop2yioo_7657d6f8.gif',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Gif_yioop2yioop2yioo_7657d6f8.gif`,
     alt: 'Navidul Nuestros Ibéricos',
     frameBg: 'bg-[#f4f4f4]',
   },
   {
     rank: '03',
     brand: 'Ziaja',
-    image: '/assets/aistudio/Gemini_Generated_Gif_jrrwtnjrrwtnjrrw_65f69b2f.gif',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Gif_jrrwtnjrrwtnjrrw_65f69b2f.gif`,
     alt: 'Ziaja cuidado facial',
     frameBg: 'bg-[#17364d]',
   },
   {
     rank: '04',
     brand: 'Mr Brownie',
-    image: '/assets/aistudio/Gemini_Generated_Gif_rr24ncrr24ncrr24_926c6082.gif',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Gif_rr24ncrr24ncrr24_926c6082.gif`,
     alt: 'Mr Brownie Chocolate Brownies',
     frameBg: 'bg-black',
   },

@@ -84,7 +84,7 @@ export function StoryChrome({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center min-w-0">
             <img
-              src="/assets/aistudio/samplia_redondo_3b4927bb.png"
+              src={`${import.meta.env.BASE_URL}assets/aistudio/samplia_redondo_3b4927bb.png`}
               alt="Samplia"
               className={`w-8 h-8 rounded-full object-contain shrink-0 ${
                 isRed ? 'bg-white p-[1.5px] shadow-sm' : ''
